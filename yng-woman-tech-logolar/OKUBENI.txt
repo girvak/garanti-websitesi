@@ -1,0 +1,35 @@
+YNG Woman Tech — Logo dosyaları
+================================
+
+Üç logo versiyonu, tek vektör ana dosyadan. Oranlar sabittir; logolar yalnızca orantılı ölçeklenir.
+
+1) YNG — ana logo (yng-primary-logo*)
+   Oran (genişlik : yükseklik) = 3,378 : 1
+   Referans birim x = "yng" gövde yüksekliği = logo yüksekliğinin %65,7'si
+   Genişlik 5,14x · yükseklik 1,52x · imza nokta Ø 0,34x · noktanın iki yanında eşit 0,17x boşluk
+   Koruma alanı: her yönde en az 1x
+   Kullanım: sosyal medya, web, sunum, doküman, dijital iletişim (varsayılan logo)
+
+2) Açık logo (yng-open-logo*)
+   Oran = 1,241 : 1
+   Kullanım: etkinlik, sahne, backdrop, merch, baskı
+
+3) İkon (yng-icon*)
+   Oran = 1 : 1 (daire)
+   Kullanım: favicon, uygulama ikonu, profil görseli, küçük arayüz alanları
+
+Renk versiyonları (YNG ve açık logo için):
+   (ek yok)    renkli · beyaz zemin: yeşil #009242, nokta Core Blue #004481
+   -green-bg   yeşil zemin: beyaz yazı, nokta Core Blue
+   -dark-bg    koyu zemin: beyaz yazı, nokta yeşil
+   -black      tek renk Nötr 800 #1D212F
+   -white      tek renk beyaz
+
+Klasörler:
+   svg/  ölçeklenebilir ana dosyalar (web ve baskı için kaynak)
+   png/  şeffaf zeminli PNG'ler; favicon.ico (16, 32, 48 px)
+
+Notlar:
+   - Dosyalarda yazı yok, harfler vektör çizgiye dönüştürülmüştür; font gerekmez.
+   - Fontlar: Source Serif 4 Kalın (opsz 60) ve Libre Franklin Orta, açık lisanslı (OFL).
+   - PDF, EPS ve AI formatları bu SVG ana dosyalardan üretilecektir.

@@ -1,0 +1,165 @@
+/* YNG Women Tech — tasarım kiti: token'lar + temel bileşenler
+   Kaynak: public/index.html (hero + footer + üst çubuk). */
+
+:root{
+  /* ── Renk: marka ── */
+  --ink:#01101F;          /* hero, footer, koyu yüzey */
+  --blue:#004481;         /* Garanti mavisi: açık zeminde başlık/metin/düğme */
+  --blue-deep:#002F5C;    /* mavi düğme hover */
+  --haze:#062A52;         /* nebula sisi, koyu mavi geçişler */
+  --green:#009242;        /* vurgu — YALNIZ büyük metin/dekor (beyazda 4.0:1) */
+  --green-ink:#007A37;    /* küçük yeşil metin + yeşil hover dolgu (5.5:1) */
+  --mint:#88E783;         /* koyu zeminde vurgu, ikon dairesi, alt çizgi */
+  --sky:#85C8FF;          /* odak halkası (koyu zeminde) */
+  --aqua:#8BE1E9;         /* yalnız ilüstrasyon/animasyon */
+  /* Nebula (marka kiti dışı, yalnız hero gökyüzü): Orion katmanları */
+  --orchid:#D24FB5;       /* nebula gövdesi: mor-pembe */
+  --bloom:#FFC4EE;        /* nebula çekirdeği: açık pembe */
+  --periwinkle:#5A5FD6;   /* nebula kenarı */
+  --nebula-haze:#141B52;  /* zemin sisi */
+  --nebula-dusk:#3B2A7A;  /* zemin sisi, mor ton */
+  --sun:#FFE761;          /* fosforlu vurgu, minik yıldız */
+
+  /* ── Renk: nötr ── */
+  --white:#FFFFFF;
+  --mist:#F3F6F9;        /* açık bölüm zemini, kart */
+  --ice:#EAF3FB;         /* koyu zeminde nav metni */
+  --frost:#DCE8F4;       /* koyu zeminde gövde metni */
+  --line:#C9D6E3;        /* açık zeminde çizgi */
+  --fog:#B7C9DC;         /* koyu zeminde ikincil metin */
+  --steel:#8FA6BF;       /* koyu zeminde üçüncül metin (7.6:1) */
+  --slate:#5B7A9C;       /* yalnız büyük başlık ikincil renk (4.1:1) */
+  --slate-2:#3C5878;     /* açık zeminde ikincil metin (7.3:1) */
+  --body:#1F3A5C;        /* açık zeminde gövde metni (10.6:1) */
+  --line-dark:rgba(255,255,255,.14);
+  --line-dark-strong:rgba(255,255,255,.45);
+
+  /* ── Tipografi ── */
+  --font-display:'Tiempos Headline','Source Serif 4',serif;
+  --font-body:'Benton Sans BBVA','Libre Franklin',sans-serif;
+  /* Marka kiti s.10-11: yalnız bu 4 stil. Tiempos: Bold, Bold Italic. Benton: Medium, Regular. */
+  --fw-serif:700;      /* Tiempos Headline Bold / Bold Italic */
+  --fw-medium:500;     /* Benton Sans BBVA Medium: alt metin, arayüz */
+  --fw-regular:400;    /* Benton Sans BBVA Regular: legal metin */
+  --legal:#000000;     /* legal metin rengi (kit: siyah) */
+  --fs-display:clamp(38px,4.5vw,64px);   /* hero h1 */
+  --fs-h2:clamp(30px,3.6vw,46px);
+  --fs-h3:22px;
+  --fs-stat:56px;
+  --fs-lead:20px;
+  --fs-body:18px;
+  --fs-ui:17px;
+  --fs-small:14px;
+  --fs-eyebrow:13px;
+  /* küçük metin ölçeği (sans) */
+  --fs-sub:18px;       /* alt metin */
+  --fs-sub-sm:16px;    /* alt metin, kompakt: nav, footer bağlantısı */
+  --fs-caption:14px;   /* alt yazı, tarih, footer alt satır */
+  --fs-legal:13px;     /* legal / dipnot */
+  --fs-micro:12px;     /* en küçük: form yardımı, etiket. Altına inme */
+
+  /* ── Boşluk (4 tabanlı) ── */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:40px;--s-8:56px;--s-9:72px;--s-10:96px;
+  --gx:max(clamp(20px,4.4vw,64px),calc((100vw - 1312px)/2));    /* sayfa yan boşluğu */
+  --gx2:max(clamp(20px,8.3vw,120px),calc((100vw - 1200px)/2));  /* dar içerik */
+
+  /* ── Şekil ── */
+  --r-pill:999px;--r-card:24px;--r-sm:12px;
+  --starm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.7 7.6 16.4 11.3 24 12C16.4 12.7 12.7 16.4 12 24C11.3 16.4 7.6 12.7 0 12C7.6 11.3 11.3 7.6 12 0Z'/%3E%3C/svg%3E");
+
+  /* ── Hareket ── */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-fill:cubic-bezier(.45,0,.2,1);
+}
+
+/* ── Temel ── */
+body{margin:0;background:var(--ink);font-family:var(--font-body)}
+h1,h2,h3,p{margin:0}
+h3,h4,h5,b,strong{font-weight:var(--fw-medium)} /* tarayıcı 'bold'u sahte kalın üretmesin */
+a{color:var(--blue);text-decoration:none}a:hover{color:var(--green)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:999px}
+.on-light a:focus-visible,.on-light button:focus-visible{outline-color:var(--blue)} /* açık zeminde sky 1.8:1, yetmez */
+
+/* ── Tipografi sınıfları ── */
+.t-display{font-family:var(--font-display);font-weight:700;font-size:var(--fs-display);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+.t-h2{font-family:var(--font-display);font-weight:700;font-size:var(--fs-h2);line-height:1.12;letter-spacing:-.01em}
+.t-stat{font-family:var(--font-display);font-weight:700;font-size:var(--fs-stat);line-height:1}
+.t-h3{font:500 var(--fs-h3)/1.25 var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--green-ink)}
+.t-lead{font-size:var(--fs-lead);line-height:1.5}
+.t-body{font-size:var(--fs-body);line-height:1.5}
+.em-dark{font-style:italic;color:var(--mint)}   /* koyu zeminde italik vurgu */
+.em-light{font-style:italic;color:var(--green)} /* açık zeminde italik vurgu (yalnız büyük başlık) */
+.legal-note{font:400 var(--fs-legal)/1.5 var(--font-body);color:var(--legal)}
+.mark{background:linear-gradient(transparent 62%,var(--sun) 62%)} /* fosforlu */
+
+/* ── Küçük metin stilleri (Benton Sans BBVA) ── */
+.t-sub{font:500 var(--fs-sub)/1.5 var(--font-body)}                 /* alt metin: Medium, Core Blue */
+.t-sub-sm{font:500 var(--fs-sub-sm)/1.5 var(--font-body)}           /* kompakt alt metin: nav, footer */
+.t-caption{font:500 var(--fs-caption)/1.45 var(--font-body)}        /* alt yazı, tarih, künye */
+.t-label{font:500 var(--fs-eyebrow)/1.3 var(--font-body);letter-spacing:.12em;text-transform:uppercase} /* etiket */
+.t-legal{font:400 var(--fs-legal)/1.5 var(--font-body);color:var(--legal)}   /* legal: Regular, siyah */
+.t-micro{font:400 var(--fs-micro)/1.45 var(--font-body)}            /* form yardımı, dipnot */
+.on-dark .t-legal,.t-legal.on-dark{color:var(--steel)}              /* koyu zeminde siyah okunmaz */
+
+/* ── Eyebrow hap ── */
+.eyebrow{display:inline-block;border:1.5px solid currentColor;border-radius:var(--r-pill);padding:8px 18px;font-size:var(--fs-eyebrow);font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+
+/* ── Yıldız (4 uçlu kıvılcım) ── */
+.star{display:inline-block;width:16px;height:16px;background:var(--mint);-webkit-mask:var(--starm) center/100% 100% no-repeat;mask:var(--starm) center/100% 100% no-repeat}
+
+/* ── Düğmeler: tek sistem, tek boyut (üst çubuk ölçüsü: 13px · 11/18/11/22 dolgu) ──
+   BÜYÜK HARF · en sağda 4 uçlu yıldız · hover'da soldan dolum (beyaz, #009242 ya da #004481).
+   Renkler değişkenle gelir; yeni varyant = 7 değişken. */
+.btn{--bg:#FFFFFF;--fg:#004481;--bd:#FFFFFF;--star:#009242;--fill:#009242;--fg-h:#FFFFFF;--bd-h:var(--fill);--star-h:#FFFFFF;
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;border:1.5px solid var(--bd);border-radius:var(--r-pill);padding:14px 30px;
+ font-family:var(--font-body);font-weight:500;font-size:13px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;text-decoration:none;cursor:pointer;
+ color:var(--fg);background-color:var(--bg);background-image:linear-gradient(var(--fill),var(--fill));background-repeat:no-repeat;background-position:left center;background-size:0% 100%;
+ transition:background-size .55s cubic-bezier(.65,0,.25,1),color .25s .1s,border-color .3s .1s,transform .3s var(--ease)}
+.btn::after{content:"";flex:none;width:16px;height:16px;background:var(--star);-webkit-mask:var(--starm) center/100% 100% no-repeat;mask:var(--starm) center/100% 100% no-repeat;animation:tw 3.4s ease-in-out infinite;transition:background-color .25s .1s}
+.btn:hover,.btn:focus-visible{background-size:100% 100%;color:var(--fg-h);border-color:var(--bd-h)}
+.btn:hover::after,.btn:focus-visible::after{background:var(--star-h);animation:glspin .7s var(--ease) forwards}
+.btn:active{transform:scale(.98)}
+.btn-light{--bg:#FFFFFF;--fg:#004481;--bd:#FFFFFF;--star:#009242;--fill:#009242;--fg-h:#FFFFFF;--star-h:#FFFFFF}      /* koyu zemin · birincil */
+.btn-ghost{--bg:transparent;--fg:#FFFFFF;--bd:rgba(255,255,255,.45);--star:#88E783;--fill:#FFFFFF;--fg-h:#004481;--bd-h:#FFFFFF;--star-h:#009242} /* koyu zemin · ikincil */
+.btn-blue{--bg:#004481;--fg:#FFFFFF;--bd:#004481;--star:#88E783;--fill:#009242;--fg-h:#FFFFFF;--star-h:#FFFFFF}       /* açık zemin · birincil */
+.btn-outline{--bg:transparent;--fg:#004481;--bd:#004481;--star:#009242;--fill:#004481;--fg-h:#FFFFFF;--star-h:#88E783} /* açık zemin · ikincil */
+@keyframes tw{0%,100%{transform:scale(.5) rotate(0)}50%{transform:scale(1.2) rotate(25deg)}}
+@keyframes glspin{from{transform:scale(.8)}to{transform:rotate(90deg) scale(1.3)}}
+/* seçili (hover/odak) düğme: halka + yumuşak ışık, çevresinde pırıltılı yıldızlar (JS .bsp ekler), arkada nebula dalgası (sky-wave) */
+.btn{--glow:rgba(0,146,66,.7);--glow2:rgba(136,231,131,.32);--sp1:#88E783;--sp2:#FFFFFF}
+.btn{transition:background-size .55s cubic-bezier(.65,0,.25,1),color .25s .1s,border-color .3s .1s,transform .3s var(--ease),box-shadow .4s}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 0 3px var(--glow2),0 0 20px 2px var(--glow),0 0 46px 6px var(--glow2);animation:halo 2.2s ease-in-out infinite}
+@keyframes halo{0%,100%{box-shadow:0 0 0 3px var(--glow2),0 0 20px 2px var(--glow),0 0 46px 6px var(--glow2)}50%{box-shadow:0 0 0 5px var(--glow2),0 0 28px 4px var(--glow),0 0 64px 10px var(--glow2)}}
+.bsp{position:absolute;display:block;width:var(--s);height:var(--s);background:var(--c);-webkit-mask:var(--starm) center/100% 100% no-repeat;mask:var(--starm) center/100% 100% no-repeat;opacity:0;transform:scale(0);pointer-events:none}
+.btn:hover .bsp,.btn:focus-visible .bsp{animation:bsp 1.5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes bsp{0%{opacity:0;transform:translate(0,0) scale(0) rotate(0)}35%{opacity:1;transform:translate(calc(var(--tx)*.5),calc(var(--ty)*.5)) scale(1.15) rotate(40deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.3) rotate(90deg)}}
+.btn-ghost{--fill:#009242;--fg-h:#FFFFFF;--bd-h:#009242;--star-h:#FFFFFF}
+.btn-blue{--sp1:#009242;--sp2:#85C8FF}
+.btn-outline{--glow:rgba(0,68,129,.5);--glow2:rgba(133,200,255,.4);--sp1:#004481;--sp2:#85C8FF}
+.btn-nav{--sp1:#88E783;--sp2:#85C8FF}
+/* metin bağlantısı */
+.link-u{color:inherit;font-size:var(--fs-ui);font-weight:500;padding:14px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;transition:text-underline-offset .25s var(--ease),text-decoration-thickness .25s}
+.link-u:hover{color:inherit;text-underline-offset:10px;text-decoration-thickness:2px}
+/* alt çizgi kayan bağlantı (footer) */
+.link-slide{color:var(--frost);font-size:var(--fs-ui);background-image:linear-gradient(var(--mint),var(--mint));background-repeat:no-repeat;background-position:left bottom;background-size:0% 2px;padding-bottom:3px;transition:background-size .4s var(--ease-fill),color .2s}
+.link-slide:hover,.link-slide:focus-visible{color:var(--white);background-size:100% 2px;outline:none}
+
+/* ── Kartlar ── */
+.card{background:var(--mist);border-radius:var(--r-card);padding:32px;display:flex;flex-direction:column;gap:16px}
+.card p{font-size:var(--fs-body);line-height:1.5;color:var(--body)}
+.stat{border-top:3px solid var(--green);padding-top:20px;display:flex;flex-direction:column;gap:8px;color:var(--blue)}
+.stat p{font-size:var(--fs-body);color:var(--body)}
+
+/* ── Bölüm yapıları ── */
+.sec-dark{background:var(--ink);color:var(--white)}
+.sec-light{background:var(--mist);color:var(--blue)}
+.sec-white{background:var(--white);color:var(--blue)}
+.halftone{position:relative;height:128px;background:var(--mist);overflow:hidden}
+.halftone::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 50% 50%,var(--ink) 3.4px,transparent 3.9px);background-size:8px 8px;-webkit-mask-image:linear-gradient(#000 0%,rgba(0,0,0,.55) 35%,transparent 100%);mask-image:linear-gradient(#000 0%,rgba(0,0,0,.55) 35%,transparent 100%)}
+.halftone::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--ink)}
+
+/* ── Hareket ── */
+@keyframes rise{to{opacity:1;transform:none}}
+.rise{opacity:0;transform:translateY(20px);animation:rise .65s var(--ease) forwards}
+@media(prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.btn{transition:none}.btn::after{animation:none!important}}

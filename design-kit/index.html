@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YNG Women Tech · Tasarım Kiti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500&family=Source+Serif+4:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--white)}
+.kit{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;background:var(--ink);padding:28px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px;overflow:auto}
+.side img{height:30px;width:auto;align-self:flex-start}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side a{color:var(--fog);font-size:15px;padding:8px 0;border-bottom:1px solid var(--line-dark)}
+.side a:hover{color:var(--mint)}
+.side small{color:var(--steel);font-size:12px;line-height:1.5;margin-top:auto}
+main{min-width:0}
+.sec{padding:72px var(--gx2) 24px;border-bottom:1px solid var(--line);color:var(--blue)}
+.sec>.eyebrow{margin-bottom:20px}
+.sec h2{font-family:var(--font-display);font-size:38px;line-height:1.15;margin-bottom:12px}
+.sec .intro{font-size:18px;line-height:1.55;color:var(--body);max-width:720px;margin-bottom:36px}
+.sub{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--green-ink);margin:40px 0 16px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.stage{border-radius:var(--r-card);padding:36px 36px 40px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;position:relative}
+.stage.dark{background:var(--ink);color:var(--white)}
+.stage.light{background:var(--mist)}
+.stage.white{background:var(--white);border:1px solid var(--line)}
+.stage .cap{position:absolute;left:14px;bottom:8px;font:500 11px var(--font-body);letter-spacing:.08em;color:var(--steel);text-transform:uppercase}
+.stage.light .cap,.stage.white .cap{color:var(--slate-2)}
+code{font:500 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--mist);color:var(--blue);padding:2px 6px;border-radius:6px}
+.dark code{background:rgba(255,255,255,.1);color:var(--frost)}
+.sw{border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;background:var(--white);text-align:left;padding:0;font:inherit;color:inherit;display:block;width:100%}
+.sw:hover{border-color:var(--blue)}
+.sw .chip{height:84px;display:flex;align-items:flex-end;padding:10px 12px;font-size:12px;font-weight:500}
+.sw .meta{padding:12px;display:flex;flex-direction:column;gap:2px}
+.sw b{font-size:15px;color:var(--blue)}.sw span{font-size:12.5px;color:var(--slate-2);line-height:1.4}.sw code{align-self:flex-start;margin-top:4px}
+.sw.copied code::after{content:" ✓ kopyalandı";color:var(--green-ink)}
+.pair{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;font-size:15px;font-weight:500}
+.pair small{margin-left:auto;font-weight:500;opacity:.85;font-size:12px}
+.tr{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.tr .lbl{font-size:12.5px;color:var(--slate-2);line-height:1.5}.tr .lbl b{display:block;color:var(--blue);font-size:13px}
+.sp-row{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--slate-2);padding:5px 0}
+.sp-row i{display:block;height:14px;background:var(--mint);border-radius:3px}.sp-row code{width:84px;text-align:center}
+.nav-demo{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-radius:var(--r-card);font-family:var(--font-body)}
+.nav-demo.d{background:var(--ink);color:var(--ice)}.nav-demo.l{background:var(--white);color:var(--blue);border:1px solid var(--line)}
+.nav-demo .lk{display:flex;gap:28px;font-size:15px;font-weight:500}
+.nav-demo .lk span{padding:6px 0;border-bottom:2px solid transparent}.nav-demo.d .lk .a{border-color:var(--mint)}.nav-demo.l .lk .a{border-color:var(--green)}
+.nav-demo img{height:26px}
+.ft-demo{background:var(--ink);color:var(--frost);border-radius:var(--r-card);padding:40px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.ft-demo h4{margin:0 0 14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.ft-demo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ft-demo p{margin:16px 0 0;font-size:16px;line-height:1.55;color:var(--fog);max-width:340px}
+.ft-demo .bot{grid-column:1/-1;border-top:1px solid var(--line-dark);padding-top:20px;font-size:14px;color:var(--steel);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dd>div{border-radius:16px;padding:20px 22px;font-size:15px;line-height:1.6;color:var(--body)}
+.dd .do{background:#EAF7EC;border:1px solid #BFE6C4}.dd .dont{background:#FDF1EF;border:1px solid #F1CBC4}
+.dd b{display:block;margin-bottom:6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.dd .do b{color:var(--green-ink)}.dd .dont b{color:#B3382A}
+.dd ul{margin:0;padding-left:18px}
+.tok{width:100%;border-collapse:collapse;font-size:14px}
+.tok td,.tok th{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top;color:var(--body)}
+.tok th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate-2);border-top:0}
+footer.k{padding:40px var(--gx2);font-size:13px;color:var(--slate-2)}
+@media(max-width:1000px){.kit{grid-template-columns:1fr}.side{position:static;height:auto}.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.g2,.g3,.dd,.ft-demo{grid-template-columns:1fr}.tr{grid-template-columns:1fr;gap:8px}.nav-demo .lk{display:none}}
+</style>
+</head>
+<body>
+<div class="kit">
+<aside class="side">
+  <img src="../public/assets/yng-primary-logo-dark-bg.svg" alt="YNG Women Tech">
+  <nav>
+    <a href="#ilke">İlkeler</a><a href="#renk">Renk</a><a href="#tip">Tipografi</a><a href="#bosluk">Boşluk &amp; şekil</a>
+    <a href="#dugme">Düğmeler</a><a href="#bilesen">Bileşenler</a><a href="#yapi">Nav · Footer · Geçiş</a><a href="#hareket">Hareket</a><a href="#erisim">Erişilebilirlik</a><a href="#ses">Metin sesi</a>
+  </nav>
+  <small>Tasarım kiti v1 · Hero, üst çubuk ve footer'dan türetildi.<br>Token'lar: <code style="background:rgba(255,255,255,.1);color:var(--frost)">tokens.css</code></small>
+</aside>
+
+<main>
+<section style="padding:88px var(--gx2) 72px;background:var(--ink)">
+  <div class="eyebrow" style="color:var(--mint)">Tasarım kiti</div>
+  <h1 class="t-display" style="margin:24px 0 20px;max-width:820px;color:#fff">Her girişim kendi yörüngesinde ilerler. <span class="em-dark">Biz de aynı gökyüzünü çiziyoruz.</span></h1>
+  <p class="t-lead" style="color:var(--frost);max-width:620px">Hero'daki uzay temasını, footer'daki sadeliği ve üst çubuğun dilini tek sistemde topladık. Aşağıdaki her parça canlı; üzerine gel, tıkla, kopyala.</p>
+</section>
+
+<section class="sec" id="ilke">
+  <div class="eyebrow">01 · İlkeler</div>
+  <h2>Sistemin dört kuralı</h2>
+  <p class="intro">Yeni bir bölüm tasarlarken kararsız kalırsan bu dördüne dön.</p>
+  <div class="grid g4">
+    <div class="card"><h3 class="t-h3" style="font-size:18px">Gece / gündüz</h3><p style="font-size:16px">Sayfa koyu (<code>--ink</code>) açılır, açık (<code>--mist</code>, beyaz) bölümlerle sürer. Geçiş noktalı yarım ton ile yapılır.</p></div>
+    <div class="card"><h3 class="t-h3" style="font-size:18px">Serif konuşur, sans taşır</h3><p style="font-size:16px">Başlık, rakam ve vurgu serif; gövde, menü, düğme sans. Karıştırma.</p></div>
+    <div class="card"><h3 class="t-h3" style="font-size:18px">Tek vurgu rengi</h3><p style="font-size:16px">Koyuda nane <code>--mint</code>, açıkta yeşil <code>--green</code>. Sarı yalnız fosforlu işaret ve minik yıldız.</p></div>
+    <div class="card"><h3 class="t-h3" style="font-size:18px">Yıldız imzadır</h3><p style="font-size:16px">4 uçlu kıvılcım; düğmede, işarette, başlık süsünde. Bir ekranda 2–3'ü geçmesin.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="renk">
+  <div class="eyebrow">02 · Renk</div>
+  <h2>Renk paleti</h2>
+  <p class="intro">Kutuya tıklayınca hex kopyalanır. Her rengin altında nerede kullanılacağı yazıyor.</p>
+  <div class="sub" style="margin-top:0">Marka</div>
+  <div class="grid g5" id="brandSw"></div>
+  <div class="sub">Nötr (mavi-gri skala)</div>
+  <div class="grid g5" id="neutSw"></div>
+  <div class="sub">Ölçülmüş metin / zemin çiftleri</div>
+  <div class="grid g3">
+    <div class="pair" style="background:var(--ink);color:var(--mint)">Nane / ink <small>12.6 : 1 · AAA</small></div>
+    <div class="pair" style="background:var(--ink);color:var(--frost)">Frost / ink <small>15.4 : 1 · AAA</small></div>
+    <div class="pair" style="background:var(--ink);color:var(--steel)">Steel / ink <small>7.6 : 1 · AAA</small></div>
+    <div class="pair" style="background:var(--white);color:var(--blue);border:1px solid var(--line)">Mavi / beyaz <small>9.8 : 1 · AAA</small></div>
+    <div class="pair" style="background:var(--mist);color:var(--body)">Body / mist <small>10.6 : 1 · AAA</small></div>
+    <div class="pair" style="background:var(--mist);color:var(--green-ink)">Green-ink / mist <small>5.0 : 1 · AA</small></div>
+    <div class="pair" style="background:var(--mint);color:var(--blue)">Mavi / nane <small>6.4 : 1 · AA</small></div>
+    <div class="pair" style="background:var(--green-ink);color:#fff">Beyaz / green-ink <small>5.5 : 1 · AA</small></div>
+    <div class="pair" style="background:var(--white);color:var(--green);border:1px solid var(--line)">Green / beyaz <small>4.0 : 1 · yalnız büyük</small></div>
+  </div>
+</section>
+
+<section class="sec" id="tip">
+  <div class="eyebrow">03 · Tipografi</div>
+  <h2>İki aile, net roller</h2>
+  <p class="intro"><b>Tiempos Headline</b> (başlık, rakam) ve <b>Benton Sans BBVA</b> (gövde, arayüz). Lisanslı dosyalar yoksa yedekler devreye girer: <b>Source Serif 4</b> ve <b>Libre Franklin</b>. Bu sayfa yedekleri gösteriyor.</p>
+  <div class="tr"><div class="lbl"><b>Display</b>serif 700 · 38→64px · 1.08<br><code>.t-display</code></div><div class="t-display" style="color:var(--blue)">Teknolojiyi dönüştüren <span class="em-light">genç kadınlar</span></div></div>
+  <div class="tr"><div class="lbl"><b>H2</b>serif 700 · 30→46px · 1.12<br><code>.t-h2</code></div><div class="t-h2" style="color:var(--blue)">Daha güçlü girişimler, daha görünür kurucular</div></div>
+  <div class="tr"><div class="lbl"><b>Rakam</b>serif 700 · 56px<br><code>.t-stat</code></div><div class="t-stat" style="color:var(--blue)">6 ay · 10 · Hibrit</div></div>
+  <div class="tr"><div class="lbl"><b>H3 / kart başlığı</b>sans Medium · 22px · büyük harf<br><code>.t-h3</code></div><div class="t-h3">Daha fazla karşılaşma ve iş birliği</div></div>
+  <div class="tr"><div class="lbl"><b>Lead</b>sans Regular · 20px · 1.5<br><code>.t-lead</code></div><p class="t-lead" style="color:var(--body);max-width:620px">Mentorluk, bilgi ve güçlü bir toplulukla aynı gökyüzünde buluşuyoruz.</p></div>
+  <div class="tr"><div class="lbl"><b>Gövde</b>sans Regular · 18px · 1.5<br><code>.t-body</code></div><p class="t-body" style="color:var(--body);max-width:620px">Garanti BBVA'nın iş dünyasındaki deneyimi ile Girişimcilik Vakfı'nın topluluk yaklaşımı, kadın kurucuların yeni fırsatlarla buluşmasına alan açıyor.</p></div>
+  <div class="tr"><div class="lbl"><b>Eyebrow</b>sans Medium · 13px · +.12em<br><code>.eyebrow</code></div><div><span class="eyebrow" style="color:var(--blue)">Program hakkında</span></div></div>
+  <div class="tr"><div class="lbl"><b>Vurgu teknikleri</b></div><div class="t-h2" style="color:var(--blue);font-size:30px">İtalik yeşil <span class="em-light">burada buluşuyor</span>, fosforlu <span class="mark">tam bu aşamada</span>, ikincil ton <span style="color:var(--slate)">sakin bir devam cümlesi.</span></div></div>
+  <div class="sub">Küçük metin stilleri</div>
+  <p class="intro" style="margin-bottom:8px">Marka kiti kuralı: <b>alt metin</b> Benton Medium + Core Blue, <b>legal metin</b> Benton Regular + siyah. Küçük boyutlar bu iki kuralın boyut varyantlarıdır; yeni ağırlık eklenmez.</p>
+  <div class="tr"><div class="lbl"><b>Alt metin</b>Medium · 18px · 1.5 · Core Blue<br><code>.t-sub</code></div><p class="t-sub" style="color:var(--blue);max-width:560px">Başvurular 15 Ocak'ta kapanır; sonuçlar e-posta ile bildirilir.</p></div>
+  <div class="tr"><div class="lbl"><b>Alt metin · kompakt</b>Medium · 16px · 1.5<br><code>.t-sub-sm</code></div><p class="t-sub-sm" style="color:var(--blue)">Menü, footer bağlantısı, kart içi açıklama</p></div>
+  <div class="tr"><div class="lbl"><b>Alt yazı</b>Medium · 14px · 1.45<br><code>.t-caption</code></div><p class="t-caption" style="color:var(--slate-2)">Fotoğraf: YNG Women Tech 2026 tanışma günü</p></div>
+  <div class="tr"><div class="lbl"><b>Etiket</b>Medium · 13px · +.12em · büyük harf<br><code>.t-label</code></div><p class="t-label" style="color:var(--green-ink)">Başvuru açık</p></div>
+  <div class="tr"><div class="lbl"><b>Legal</b>Regular · 13px · 1.5 · siyah #000<br><code>.t-legal</code></div><p class="t-legal" style="max-width:560px">Ayrıntılı bilgi [web adresi]'nde. Program koşulları Garanti BBVA ve Girişimcilik Vakfı tarafından değiştirilebilir.</p></div>
+  <div class="tr"><div class="lbl"><b>Mikro</b>Regular · 12px · 1.45<br><code>.t-micro</code></div><p class="t-micro" style="color:var(--slate-2)">Form yardımı: en fazla 500 karakter. (12px altına inme.)</p></div>
+  <div class="tr"><div class="lbl"><b>Koyu zeminde legal</b>Regular · 13px · steel<br><code>.t-legal.on-dark</code></div><div class="stage dark" style="padding:16px 20px"><p class="t-legal on-dark">© 2026 Girişimcilik Vakfı. Tüm hakları saklıdır.</p></div></div>
+  <div class="sub">Kit kuralı: hiyerarşi</div>
+  <table class="tok">
+    <tr><th>Rol</th><th>Font</th><th>Renk</th></tr>
+    <tr><td>Başlık</td><td>Tiempos Headline Bold</td><td>BBVA Core Blue #004481</td></tr>
+    <tr><td>Başlık vurgu</td><td>Tiempos Headline Bold Italic</td><td>Garanti BBVA Yeşili #009242</td></tr>
+    <tr><td>Alt metin</td><td>Benton Sans BBVA Medium</td><td>BBVA Core Blue #004481</td></tr>
+    <tr><td>Legal metin</td><td>Benton Sans BBVA Regular</td><td>Siyah #000000</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--slate-2);margin-top:12px">Koyu zeminde kuraldaki renkler okunmaz; orada başlık beyaz, vurgu Lime #88E783, alt metin Frost, legal Steel olur. Bu bir uyarlamadır, kit koyu zemin için metin rengi tanımlamıyor.</p>
+</section>
+
+<section class="sec" id="bosluk">
+  <div class="eyebrow">04 · Boşluk &amp; şekil</div>
+  <h2>Ölçü ve köşeler</h2>
+  <p class="intro">4 tabanlı boşluk skalası. Bölümler arası dikey boşluk 72–104px; sayfa yan boşluğu <code>--gx</code> (içerik en çok 1312px), dar metin blokları <code>--gx2</code>.</p>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <div class="sp-row"><code>--s-1</code><i style="width:4px"></i>4</div>
+      <div class="sp-row"><code>--s-2</code><i style="width:8px"></i>8</div>
+      <div class="sp-row"><code>--s-3</code><i style="width:12px"></i>12</div>
+      <div class="sp-row"><code>--s-4</code><i style="width:16px"></i>16 · kart içi aralık</div>
+      <div class="sp-row"><code>--s-5</code><i style="width:24px"></i>24 · ızgara boşluğu</div>
+      <div class="sp-row"><code>--s-6</code><i style="width:32px"></i>32 · kart dolgusu</div>
+      <div class="sp-row"><code>--s-7</code><i style="width:40px"></i>40</div>
+      <div class="sp-row"><code>--s-8</code><i style="width:56px"></i>56 · footer üst</div>
+      <div class="sp-row"><code>--s-9</code><i style="width:72px"></i>72</div>
+      <div class="sp-row"><code>--s-10</code><i style="width:96px"></i>96 · bölüm</div>
+    </div>
+    <div class="grid" style="gap:14px">
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:120px;height:56px;border-radius:999px;background:var(--blue)"></div><span style="font-size:14px;color:var(--slate-2)"><code>--r-pill</code> düğme, eyebrow</span></div>
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:120px;height:56px;border-radius:24px;background:var(--mist);border:1px solid var(--line)"></div><span style="font-size:14px;color:var(--slate-2)"><code>--r-card</code> 24px: kartlar</span></div>
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:56px;height:56px;border-radius:50%;background:var(--mint)"></div><span style="font-size:14px;color:var(--slate-2)">daire: ikon çipi, yörünge</span></div>
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:56px;height:56px;background:var(--mint);-webkit-mask:var(--starm) center/100% 100% no-repeat;mask:var(--starm) center/100% 100% no-repeat"></div><span style="font-size:14px;color:var(--slate-2)"><code>--star</code> 4 uçlu yıldız</span></div>
+      <div style="display:flex;gap:14px;align-items:center"><div style="width:120px;height:0;border-top:3px solid var(--green)"></div><span style="font-size:14px;color:var(--slate-2)">3px yeşil üst çizgi: istatistik</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="dugme">
+  <div class="eyebrow">05 · Düğmeler</div>
+  <h2>Düğme ailesi</h2>
+  <p class="intro">Tek sistem, tek boyut (üst çubuk ölçüsü): büyük harf, sağda yıldız, hover'da soldan dolum. Hover rengi yalnız üçünden biri: beyaz, #009242 ya da #004481. Bir ekranda tek birincil düğme.</p>
+  <div class="grid g2">
+    <div class="stage dark"><a href="#" class="btn btn-light" onclick="return false">Başvurunu yap</a><a href="#" class="btn btn-ghost" onclick="return false">Programı keşfet</a><span class="cap">Hero ve üst çubukla aynı boy · koyu zemin · ikisi de hover'da yeşil dolgu</span></div>
+    <div class="stage light"><a href="#" class="btn btn-blue" onclick="return false">Hemen başvur</a><a href="#" class="btn btn-outline" onclick="return false">Takvimi gör</a><span class="cap">Açık zemin · birincil mavi → hover yeşil · ikincil çizgili → hover mavi</span></div>
+    <div class="stage dark"><a href="#" class="btn btn-light" onclick="return false">Hemen Başvur</a><span class="cap">Üst çubuk · koyu tema</span></div>
+    <div class="stage white"><a href="#" class="btn btn-blue" onclick="return false">Hemen Başvur</a><a href="#" class="link-u" style="color:var(--blue)" onclick="return false">Metin bağlantısı</a><span class="cap">Üst çubuk · açık tema · .link-u</span></div>
+  </div>
+  <div class="sub">Hangi düğme nerede?</div>
+  <table class="tok">
+    <tr><th>Rol</th><th>Koyu zemin</th><th>Açık zemin</th><th>Hover dolgusu</th></tr>
+    <tr><td>Birincil</td><td><code>.btn-light</code></td><td><code>.btn-blue</code></td><td>#009242</td></tr>
+    <tr><td>İkincil</td><td><code>.btn-ghost</code></td><td><code>.btn-outline</code></td><td>koyuda #009242 · açıkta #004481</td></tr>
+    <tr><td>Kural</td><td colspan="3">BÜYÜK HARF · en sağda yıldız (hover'da döner) · hover'da soldan dolum · odak halkası: koyuda <code>--sky</code>, açıkta <code>--blue</code></td></tr>
+  </table>
+</section>
+
+<section class="sec" id="bilesen">
+  <div class="eyebrow">06 · Bileşenler</div>
+  <h2>Kartlar, rakamlar, etiketler</h2>
+  <p class="intro">Hero'dan sonra gelen açık bölümlerin yapı taşları.</p>
+  <div class="sub" style="margin-top:0">İstatistik bloğu</div>
+  <div class="grid g3">
+    <div class="stat"><div class="t-stat">6 ay</div><p>strateji, iş geliştirme ve görünürlük odaklı program</p></div>
+    <div class="stat"><div class="t-stat">10</div><p>teknoloji odaklı girişim, ilk dönemde</p></div>
+    <div class="stat"><div class="t-stat">Hibrit</div><p>çoğu çevrim içi, bazı buluşmalar yüz yüze</p></div>
+  </div>
+  <div class="sub">Özellik kartı</div>
+  <div class="grid g3">
+    <div class="card"><h3 class="t-h3">Daha güçlü girişimler</h3><p>Amacımız yalnızca daha fazla kadın girişimcinin şirket kurması değil; kadınların kurduğu girişimlerin güçlenmesi.</p></div>
+    <div class="card"><h3 class="t-h3">Daha görünür kurucular</h3><p>Deneyimlerini paylaşabildiği bir ekosisteme katkı sunuyoruz.</p></div>
+    <div class="card"><h3 class="t-h3">Daha fazla iş birliği</h3><p>Topluluk yaklaşımı yeni fırsatlarla buluşmaya alan açıyor.</p></div>
+  </div>
+  <div class="sub">Bölüm başlığı · süslü yıldızlar</div>
+  <div class="stage white" style="flex-direction:column;text-align:center;padding:48px 36px">
+    <span class="eyebrow" style="color:var(--blue)">Birlikte yürütüyoruz</span>
+    <h2 style="position:relative;font-family:var(--font-display);font-size:38px;line-height:1.1;color:var(--blue);padding:0 28px;margin:6px 0 0">Kurumlar
+      <i class="star" style="position:absolute;left:0;top:-8px;width:18px;height:18px"></i><i class="star" style="position:absolute;right:2px;top:2px;width:11px;height:11px;background:var(--sun)"></i></h2>
+    <span style="display:block;width:64px;height:3px;background:var(--green)"></span>
+  </div>
+</section>
+
+<section class="sec" id="yapi">
+  <div class="eyebrow">07 · Üst çubuk · Footer · Geçiş</div>
+  <h2>Sayfa iskeleti</h2>
+  <p class="intro">Üst çubuk hero üzerinde saydam (koyu tema), kaydırınca dolgulu; açık bölüm üstündeyken açık temaya geçer. Footer her zaman <code>--ink</code>.</p>
+  <div class="sub" style="margin-top:0">Üst çubuk · koyu tema</div>
+  <div class="nav-demo d"><img src="../public/assets/yng-primary-logo-dark-bg.svg" alt=""><div class="lk"><span class="a">Program</span><span>Fırsatlar</span><span>Kimler Başvurabilir?</span><span>Takvim</span><span>SSS</span></div><a class="btn" href="#" onclick="return false">Hemen Başvur</a></div>
+  <div class="sub">Üst çubuk · açık tema</div>
+  <div class="nav-demo l"><img src="../public/assets/yng-primary-logo.svg" alt=""><div class="lk"><span class="a">Program</span><span>Fırsatlar</span><span>Kimler Başvurabilir?</span><span>Takvim</span><span>SSS</span></div><a class="btn" href="#" onclick="return false" style="background-color:var(--blue);color:#fff;border-color:var(--blue)">Hemen Başvur</a></div>
+  <div class="sub">Koyu → açık geçişi (noktalı yarım ton)</div>
+  <div style="border-radius:var(--r-card);overflow:hidden"><div style="height:56px;background:var(--ink)"></div><div class="halftone" style="margin-top:-1px"></div></div>
+  <div class="sub">Footer</div>
+  <div class="ft-demo">
+    <div><img src="../public/assets/yng-primary-logo-dark-bg.svg" alt="" style="height:40px"><p>Garanti BBVA ve Girişimcilik Vakfı iş birliğiyle, teknoloji geliştiren kadın girişimcileri güçlendiren program.</p></div>
+    <div><h4>Program</h4><ul><li><a class="link-slide" href="#" onclick="return false">Program hakkında</a></li><li><a class="link-slide" href="#" onclick="return false">Fırsatlar</a></li><li><a class="link-slide" href="#" onclick="return false">Takvim</a></li></ul></div>
+    <div><h4>İletişim</h4><ul><li><a class="link-slide" href="#" onclick="return false">info@girisimcilikvakfi.org</a></li><li><a class="link-slide" href="#" onclick="return false">Başvuru formu</a></li></ul></div>
+    <div class="bot"><span>© 2026 Girişimcilik Vakfı. Tüm hakları saklıdır.</span><span>YNG Women Tech · Garanti BBVA × Girişimcilik Vakfı</span></div>
+  </div>
+  <div class="sub">Logo kullanımı</div>
+  <div class="grid g3">
+    <div class="stage dark" style="justify-content:center"><img src="../public/assets/yng-primary-logo-dark-bg.svg" height="36" alt=""><span class="cap">Koyu zemin</span></div>
+    <div class="stage white" style="justify-content:center"><img src="../public/assets/yng-primary-logo.svg" height="36" alt=""><span class="cap">Açık zemin</span></div>
+    <div class="stage light" style="justify-content:center;gap:28px"><img src="../public/assets/garanti-bbva-logo.png" height="30" alt=""><img src="../public/assets/girvak-logo.png" height="30" alt=""><span class="cap">Ortak logolar · eşit yükseklik</span></div>
+  </div>
+  <p style="font-size:14px;color:var(--slate-2);margin-top:12px">Boşluk: logonun yüksekliği kadar serbest alan. Ana logoyu 24px'ten küçük kullanma. Ortak logolar yan yana, aynı optik yükseklikte.</p>
+</section>
+
+<section class="sec" id="hareket">
+  <div class="eyebrow">08 · Hareket</div>
+  <h2>Hareket dili</h2>
+  <p class="intro">Hareket yavaş, yumuşak ve anlamlıdır: dolum, yörünge, kıvılcım. Süs için hareket yok.</p>
+  <table class="tok">
+    <tr><th>Token</th><th>Değer</th><th>Kullanım</th></tr>
+    <tr><td><code>--ease</code></td><td>cubic-bezier(.2,.7,.2,1)</td><td>Giriş (<code>.rise</code> 650ms, 20px yukarıdan), mikro etkileşim 250–350ms</td></tr>
+    <tr><td><code>--ease-fill</code></td><td>cubic-bezier(.45,0,.2,1)</td><td>Soldan dolum: orbit 800ms, link çizgisi 400ms</td></tr>
+    <tr><td>Kıvılcım</td><td>3.4s döngü · hover'da 1.2s</td><td>Yıldız nabzı (<code>tw</code>)</td></tr>
+    <tr><td>Yörünge</td><td>800ms, ay 1.4× büyür</td><td>Birincil hero düğmesi</td></tr>
+    <tr><td>Hero parallax</td><td>metin −64px, opaklık −1.5×</td><td>Kaydırma ilerlemesine bağlı</td></tr>
+    <tr><td>Azaltılmış hareket</td><td><code>prefers-reduced-motion</code></td><td>Giriş, kıvılcım, yörünge kapanır (tokens.css'te hazır)</td></tr>
+  </table>
+  <div class="stage dark" style="margin-top:20px"><div class="rise" id="riseDemo" style="font-family:var(--font-display);font-weight:700;font-size:28px;color:#fff">Yukarıdan süzülerek gelir.</div><button class="btn btn-ghost" onclick="const e=document.getElementById('riseDemo');e.style.animation='none';e.offsetWidth;e.style.animation=''">Tekrar oynat</button></div>
+</section>
+
+<section class="sec" id="erisim">
+  <div class="eyebrow">09 · Erişilebilirlik</div>
+  <h2>Mevcut tasarımda yakaladığım noktalar</h2>
+  <p class="intro">Renk çiftlerini ölçtüm. Çoğu sağlam; üçü dikkat ister.</p>
+  <div class="dd">
+    <div class="do"><b>Sağlam</b><ul><li>Koyu zeminde nane, frost, steel: hepsi 7:1 üstü.</li><li>Açık zeminde mavi ve <code>--body</code>: 9:1 üstü.</li><li>Küçük yeşil metinde <code>--green-ink</code> (#007A37).</li><li>Odak halkası her etkileşimli öğede var.</li></ul></div>
+    <div class="dont"><b>Dikkat</b><ul><li><code>--green</code> (#009242) beyazda 4.0:1. Yalnız büyük başlık ve dekor; küçük metinde <code>--green-ink</code>.</li><li><code>--slate</code> (#5B7A9C) mist üstünde 4.1:1. Yalnız ≥24px başlıkta.</li><li><code>--sky</code> odak halkası beyazda 1.8:1. Açık zeminde <code>--blue</code> halka (<code>.on-light</code>).</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="ses">
+  <div class="eyebrow">10 · Metin sesi</div>
+  <h2>Nasıl konuşuyoruz</h2>
+  <p class="intro">Sitedeki cümlelerden çıkan ton: sıcak, davetkâr, "sen" diliyle; iddialı ama abartısız.</p>
+  <div class="dd">
+    <div class="do"><b>Böyle</b><ul><li>"Başvurunu yap", "Programı keşfet": sen dili, fiil odaklı.</li><li>Başlıkta tek vurgulu cümle sonu: "…<i>burada buluşuyor!</i>"</li><li>Uzay metaforu ölçülü: yörünge, gökyüzü.</li><li>Kısa etiketler büyük harf: PROGRAM HAKKINDA.</li></ul></div>
+    <div class="dont"><b>Böyle değil</b><ul><li>"Başvurunuz bekleniyor": resmî ve uzak.</li><li>Her cümlede metafor; yıldız/yörünge yığını.</li><li>Başlıkta iki vurgu tekniğini üst üste koymak.</li><li>Kurum sırasını bozmak: hep Garanti BBVA × Girişimcilik Vakfı.</li></ul></div>
+  </div>
+</section>
+<footer class="k">YNG Women Tech tasarım kiti · kaynak: <code>public/index.html</code> · token'lar: <code>design-kit/tokens.css</code></footer>
+</main>
+</div>
+
+<script>
+const brand=[
+ ['Ink','#01101F','--ink','Hero, footer, koyu bölüm zemini','#fff'],
+ ['Garanti mavisi','#004481','--blue','Açıkta başlık, metin, mavi düğme','#fff'],
+ ['Derin mavi','#002F5C','--blue-deep','Mavi düğme hover','#fff'],
+ ['Sis','#062A52','--haze','Nebula, koyu geçişler','#fff'],
+ ['Nane','#88E783','--mint','Koyuda vurgu, ikon çipi, alt çizgi','#004481'],
+ ['Yeşil','#009242','--green','Açıkta BÜYÜK vurgu, çizgi','#fff'],
+ ['Koyu yeşil','#007A37','--green-ink','Küçük yeşil metin, nav hover','#fff'],
+ ['Güneş','#FFE761','--sun','Fosforlu işaret, minik yıldız','#004481'],
+ ['Gökyüzü','#85C8FF','--sky','Koyuda odak halkası','#004481'],
+ ['Aqua','#8BE1E9','--aqua','Yalnız ilüstrasyon / animasyon','#004481']];
+const neut=[
+ ['Beyaz','#FFFFFF','--white','Kart, açık bölüm','#004481'],['Mist','#F3F6F9','--mist','Açık bölüm zemini, kart','#004481'],
+ ['Ice','#EAF3FB','--ice','Koyuda nav metni','#004481'],['Frost','#DCE8F4','--frost','Koyuda gövde metni','#004481'],['Çizgi','#C9D6E3','--line','Açıkta ayraç, kenarlık','#004481'],
+ ['Fog','#B7C9DC','--fog','Koyuda ikincil metin','#004481'],['Steel','#8FA6BF','--steel','Koyuda üçüncül metin','#01101F'],['Slate','#5B7A9C','--slate','Büyük başlıkta ikincil ton','#fff'],
+ ['Slate 2','#3C5878','--slate-2','Açıkta ikincil metin','#fff'],['Body','#1F3A5C','--body','Açıkta gövde metni','#fff']];
+function render(id,list){document.getElementById(id).innerHTML=list.map(([n,h,v,u,c])=>`<button class="sw" data-hex="${h}"><div class="chip" style="background:${h};color:${c}${h==='#FFFFFF'?';box-shadow:inset 0 -1px 0 #C9D6E3':''}">${h}</div><div class="meta"><b>${n}</b><span>${u}</span><code>${v}</code></div></button>`).join('')}
+render('brandSw',brand);render('neutSw',neut);
+document.addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;navigator.clipboard?.writeText(b.dataset.hex);b.classList.add('copied');setTimeout(()=>b.classList.remove('copied'),1400)});
+</script>
+<script>
+// pırıltılı yıldızlar: her düğmenin çevresine 8 minik yıldız (yalnız hover/odakta görünür). Sitedeki script ile aynı.
+(function(){var SP=[[-9,12,11,'t',0,-6,-10],[-12,58,8,'t',.5,4,-12],[-5,86,10,'t',.9,8,-8],[null,null,12,'r',.3,10,-2],[null,72,9,'b',.7,6,10],[null,30,12,'b',.15,-4,10],[40,null,9,'l',.6,-10,2],[8,null,8,'l',1.05,-8,-8]];
+document.querySelectorAll('.btn').forEach(function(b){SP.forEach(function(p,i){var e=document.createElement('i');e.className='bsp';e.setAttribute('aria-hidden','true');
+var st='--s:'+p[2]+'px;--d:'+p[4]+'s;--tx:'+p[5]+'px;--ty:'+p[6]+'px;--c:'+(i%2?'var(--sp2)':'var(--sp1)')+';';
+if(p[3]==='t')st+='top:'+p[0]+'px;left:'+p[1]+'%;';else if(p[3]==='b')st+='bottom:-10px;left:'+p[1]+'%;';else if(p[3]==='r')st+='right:-10px;top:-3px;';else st+='left:-11px;top:'+p[0]+'%;';
+e.style.cssText=st;b.appendChild(e);});});})();
+</script>
+</body>
+</html>
