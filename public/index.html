@@ -748,6 +748,81 @@ img,svg,video,canvas{max-width:100%}
 .pa-card:hover{transform:none;box-shadow:none;border-color:rgba(0,68,129,.12)}
 .pa-hero,.pa-stat{box-shadow:0 -6px 14px -10px rgba(0,68,129,.3)}
 }
+/* partnerler mobil (C): iki kart alt alta, logo üstte, rakamlar satır satır */
+@media(max-width:700px){
+.pl{row-gap:0}
+.pl-a{order:1}.pl-sl{order:2}.pl-x{order:3}.pl-b{order:4}.pl-sr{order:5}
+.pl-a,.pl-b{padding:22px 18px 16px;background:#F3F6F9;border:1px solid #DCE4EC;border-bottom:0;border-radius:20px 20px 0 0;justify-content:center}
+.pl-b{margin-top:10px}
+.pl-a img,.pl-b img{width:170px;height:auto}
+.pl-s,.pl-sl,.pl-sr{display:flex;flex-direction:column;gap:0;padding:0 18px 8px;background:#F3F6F9;border:1px solid #DCE4EC;border-top:0;border-radius:0 0 20px 20px}
+.pl-s li,.pl-sl li,.pl-sr li{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:12px;align-items:center;justify-items:start;text-align:left;padding:13px 0;border-top:1px solid #DCE4EC;border-bottom:0}
+.pl-s li:last-child{border-bottom:0}
+.pl-s b{font-size:calc(28px * var(--k));line-height:1;white-space:nowrap}
+.pl-s li>span{font-size:calc(14px * var(--k));line-height:1.4;min-height:0;text-align:left}
+.pl-s .t-l{display:inline}.pl-s .t-s{display:none}
+.pl-x{width:36px;height:36px;box-sizing:border-box;border-radius:50%;background:#009242;border:4px solid #fff;margin:-13px auto -23px;padding:0;justify-content:center;align-items:center;position:relative;z-index:2;align-self:center}
+.pl-x i{width:14px;height:14px}
+.pl-x i::before,.pl-x i::after{width:14px;background:#fff;margin:-1px 0 0 -7px}
+}
+/* partnerler mobil: Garanti kartında rakamlar üstte, logo altta; Vakıf kartında logo üstte, rakamlar altta (Garanti × GİRVAK logoları yan yana kalır) */
+@media(max-width:700px){
+.pl-sl{order:1;padding:8px 18px 0;border:1px solid #DCE4EC;border-bottom:0;border-radius:20px 20px 0 0}
+.pl-sl li:first-child{border-top:0}
+.pl-a{order:2;padding:16px 18px 22px;border:1px solid #DCE4EC;border-top:1px solid #DCE4EC;border-radius:0 0 20px 20px}
+}
+/* partnerler mobil: kartlar hero'nun uzay temasında (koyu lacivert, yeşil parıltı, logolar beyaz plakada) */
+@media(max-width:700px){
+.pl-a,.pl-b,.pl-sl,.pl-sr{background:radial-gradient(closest-side at 50% 115%,rgba(0,146,66,.38),rgba(0,146,66,0)) ,linear-gradient(180deg,#041526,#01101F 75%);border-color:rgba(133,200,255,.16);color:#fff}
+.pl-a,.pl-b{box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.pl-a img,.pl-b img{width:190px;box-sizing:border-box;padding:10px 18px;background:#fff;border-radius:14px}
+.pl-s li,.pl-sl li,.pl-sr li{border-top-color:rgba(255,255,255,.14)}
+.pl-s b{color:#fff}
+.pl-s b em{color:#009242}
+.pl-s li>span{color:#B7C9DC}
+.pl-a{border-top-color:rgba(255,255,255,.14)}
+}
+/* partnerler mobil: tüm istatistiklerin arasında sade, belirgin ince çizgi */
+@media(max-width:700px){
+.pl-s li,.pl-sl li,.pl-sr li{border-top:1px solid rgba(255,255,255,.26)}
+.pl-sl li:first-child{border-top:0}
+.pl-a{border-top:1px solid rgba(255,255,255,.26)}
+}
+/* partnerler mobil: kartlar "Program hakkında" kartları gibi açık gri-beyaz */
+@media(max-width:700px){
+.pl-a,.pl-b,.pl-sl,.pl-sr{background:#F3F6F9;border-color:rgba(0,68,129,.12);box-shadow:none;color:#004481}
+.pl-a img,.pl-b img{width:170px;padding:0;background:none;border-radius:0}
+.pl-s b{color:#004481}
+.pl-s li>span{color:#3C5878}
+.pl-s li,.pl-sl li,.pl-sr li{border-top:1px solid rgba(0,68,129,.16)}
+.pl-sl li:first-child{border-top:0}
+.pl-a{border-top:1px solid rgba(0,68,129,.16)}
+.pl-x{border-color:#fff}
+}
+/* partnerler mobil: logolar kutusuz beyaz zeminde; her istatistik ayrı kompakt kutu, sağa sola kaydırılır */
+@media(max-width:700px){
+.pl{row-gap:16px}
+.pl-a,.pl-b{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;justify-content:center}
+.pl-a img,.pl-b img{width:min(200px,56vw);height:auto}
+.pl-x{margin:0 auto;border:0;width:34px;height:34px}
+.pl-s,.pl-sl,.pl-sr{flex-direction:row;gap:12px;margin:0 calc(var(--gx) * -1);padding:4px var(--gx) 10px;background:none;border:0;border-radius:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--gx);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pl-s::-webkit-scrollbar{display:none}
+.pl-s li,.pl-sl li,.pl-sr li,.pl-sl li:first-child{flex:0 0 min(64%,236px);scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;justify-items:initial;gap:8px;padding:16px 16px 18px;background:#F8FAFC;border:1px solid rgba(0,68,129,.1);border-radius:16px;box-shadow:0 8px 22px -16px rgba(0,68,129,.3);text-align:left}
+.pl-s li:last-child{border-bottom:1px solid rgba(0,68,129,.1)}
+.pl-s b{font-size:calc(32px * var(--k))}
+.pl-s li>span{font-size:calc(14px * var(--k));line-height:1.4}
+}
+/* partnerler mobil: istatistik kutuları alt alta (kaydırma yok), kompakt */
+@media(max-width:700px){
+.pl-s,.pl-sl,.pl-sr{flex-direction:column;gap:10px;margin:0;padding:0;overflow:visible;scroll-snap-type:none}
+.pl-s li,.pl-sl li,.pl-sr li,.pl-sl li:first-child{flex:none;width:100%;box-sizing:border-box;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;align-items:center;padding:14px 16px}
+.pl-s b{font-size:calc(28px * var(--k));white-space:nowrap}
+}
+/* partnerler mobil: iki logodaki "G" harfleri aynı boyda (Garanti logosu daha büyük) */
+@media(max-width:700px){
+.pl-a img{width:min(205px,56vw)}
+.pl-b img{width:min(162px,44vw)}
+}
 </style>
 </head>
 <body>
@@ -798,16 +873,16 @@ img,svg,video,canvas{max-width:100%}
     <article class="pa-card pa-hero" style="--i:0">
       <div>
         <span class="pa-eb">Program hakkında</span>
-        <h2>Teknolojinin arkasında kadınlar, <em>gelişimin yanında güçlü bir topluluk.</em></h2>
-        <p>Garanti BBVA'nın iş dünyasındaki deneyimi ile Girişimcilik Vakfı'nın girişimcilik ekosistemindeki birikimi ve topluluk yaklaşımı, kadın kurucuların yeni fırsatlarla buluşmasına alan açıyor.</p>
+        <h2>Teknolojinin arkasında genç kadınlar, <em>gelişimin yanında güçlü bir topluluk.</em></h2>
+        <p>Garanti BBVA'nın iş dünyasındaki deneyimi ile GİRVAK'ın girişimcilik ekosistemindeki birikimi ve topluluk yaklaşımı, senin gibi kadın kurucuların yeni fırsatlarla buluşmasına alan açıyor.</p>
       </div>
       <a class="pa-pill" href="#basvuru">Hemen başvur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
     </article>
     <article class="pa-card pa-stat" style="--i:1"><div class="pa-vl"><span class="pa-big pa-n">6<small>ay</small></span><p><em class="pa-em">Strateji</em>, <em class="pa-em">iş geliştirme</em> ve <em class="pa-em">görünürlük</em> odaklı program boyunca mentorlar, uzmanlar ve diğer kadın kurucularla bir araya gelirsin.</p></div></article>
-    <article class="pa-card pa-stat" style="--i:2"><div class="pa-vl"><span class="pa-big pa-n">10<small>girişim</small></span><p>Başvuranlar arasından <em class="pa-em">teknoloji odaklı 10 girişim</em> seçilecek ve ilk dönemde programa katılacak.</p></div></article>
-    <article class="pa-card pa-stat" style="--i:3"><div class="pa-vl"><span class="pa-big">Hibrit<small>program</small></span><p>Program, <em class="pa-em">yüz yüze</em> oturumlarla desteklenen <em class="pa-em">hibrit</em> bir yapıda ilerler ve kurucuları bir araya getirir.</p></div></article>
-    <article class="pa-card pa-stat" style="--i:4"><div class="pa-vl"><span class="pa-big">Güçlü<small>girişimler</small></span><p>Bu programdaki amacımız; girişimlerin <em class="pa-em">güçlenmesi</em>, <em class="pa-em">görünür olması</em> ve <em class="pa-em">büyüme fırsatlarına erişmesi</em>.</p></div></article>
-    <article class="pa-card pa-stat pa-wide" style="--i:5"><div class="pa-vl"><span class="pa-big">Görünür<small>kurucular</small></span><p>Kadın teknoloji girişimcilerinin <em class="pa-em">daha görünür</em> olduğu, deneyimlerini paylaşabildiği ve <em class="pa-em">yeni iş birlikleri</em> geliştirebildiği bir ekosisteme katkı sunmak için tasarlandı.</p></div></article>
+    <article class="pa-card pa-stat" style="--i:2"><div class="pa-vl"><span class="pa-big pa-n">10<small>girişim</small></span><p>Başvurular arasında <em class="pa-em">teknoloji odaklı 10 girişimin</em> seçileceği programda, senin gibi <em class="pa-em">kadın kurucularla</em> birlikte <em class="pa-em">gelişim yolculuğuna</em> çıkarsın.</p></div></article>
+    <article class="pa-card pa-stat" style="--i:3"><div class="pa-vl"><span class="pa-big">Hibrit<small>program</small></span><p><em class="pa-em">Yüz yüze</em> oturumlarla desteklenen <em class="pa-em">hibrit</em> yapıdaki programda farklı deneyimlerden beslenir, <em class="pa-em">bilgi ve deneyim paylaşımında</em> bulunursun.</p></div></article>
+    <article class="pa-card pa-stat" style="--i:4"><div class="pa-vl"><span class="pa-big">Güçlü<small>girişimler</small></span><p>İş stratejini geliştirir, girişiminin <em class="pa-em">büyüme potansiyelini güçlendirir</em> ve <em class="pa-em">yeni büyüme fırsatları</em> keşfedersin.</p></div></article>
+    <article class="pa-card pa-stat pa-wide" style="--i:5"><div class="pa-vl"><span class="pa-big">Görünür<small>kurucular</small></span><p>Kadın teknoloji girişimcisi olarak ekosistemde <em class="pa-em">daha görünür</em> olur, deneyimlerini paylaşır ve <em class="pa-em">yeni iş birlikleri</em> geliştirirsin.</p></div></article>
   </div>
 </div>
 <div id="firsatlar" style="width: 100%; box-sizing: border-box; background: #F3F6F9; color: #004481; font-family: 'Benton Sans BBVA', 'Libre Franklin', sans-serif; padding: var(--sy) var(--gx) 0; display: flex; flex-direction: column; gap: clamp(18px,3.4vh,36px)">
@@ -841,7 +916,7 @@ img,svg,video,canvas{max-width:100%}
         <h2 style="font-family: 'Tiempos Headline', 'Source Serif 4', serif; font-weight: 700; font-size: var(--fs-h2); line-height: var(--lh-h); letter-spacing: var(--ls-h); color: #004481"><span class="pg-l">Bir sonraki adımın</span> <span class="pg-l" style="font-style: italic; color: #009242">burada başlayabilir.</span></h2>
       </div>
     </div>
-    <ol class="tv" id="tl"><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">1</span><div class="tv-b"><span class="tv-date">17 Ocak 2027</span><span class="tv-line"></span><h3 class="tv-title">Başvuru kapanış tarihi</h3><p>Başvuru süreci tamamlanır. Başvurular değerlendirilir ve uygun adaylarla görüşmeler gerçekleştirilir.</p></div></li><li class="tv-i" style="--c:#009242;--t:#D8EFDF;--ct:#007A37"><span class="tv-n" aria-hidden="true">2</span><div class="tv-b"><span class="tv-date">Şubat 2027</span><span class="tv-line"></span><h3 class="tv-title">Katılımcıların açıklanması</h3><p>YNG Women Tech’in ilk döneminde yer alacak girişimler duyurulur ve programa katılacak kurucular belli olur.</p></div></li><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">3</span><div class="tv-b"><span class="tv-date">Şubat 2027</span><span class="tv-line"></span><h3 class="tv-title">Program başlangıcı</h3><p>Kurucular bir araya gelir, girişimlerin mevcut durumu değerlendirilir ve gelişim öncelikleri belirlenir.</p></div></li><li class="tv-i" style="--c:#009242;--t:#D8EFDF;--ct:#007A37"><span class="tv-n" aria-hidden="true">4</span><div class="tv-b"><span class="tv-date">Şubat–Mayıs 2027</span><span class="tv-line"></span><h3 class="tv-title">Gelişim yolculuğu</h3><p>Girişimciler bilgi ve deneyimlerini geliştirir, uzmanlardan destek alır, yeni bağlantılar kurar ve girişimlerini daha görünür kılacak çalışmalarla gelişim yolculuklarını sürdürür.</p></div></li><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">5</span><div class="tv-b"><span class="tv-date">Haziran 2027</span><span class="tv-line"></span><h3 class="tv-title">Demo Day</h3><p>Girişimciler, program boyunca kaydettikleri gelişimi ve gelecek hedeflerini yatırımcılar, sektör profesyonelleri ve girişimcilik ekosisteminin paydaşlarıyla paylaşır.</p></div></li></ol>
+    <ol class="tv" id="tl"><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">1</span><div class="tv-b"><span class="tv-date">17 Ocak 2027</span><span class="tv-line"></span><h3 class="tv-title">Başvuru kapanış tarihi</h3><p>Başvuru süreci tamamlanır. Başvurun değerlendirilir ve uygun görülen adaylarla görüşmeler yapılır.</p></div></li><li class="tv-i" style="--c:#009242;--t:#D8EFDF;--ct:#007A37"><span class="tv-n" aria-hidden="true">2</span><div class="tv-b"><span class="tv-date">Şubat 2027</span><span class="tv-line"></span><h3 class="tv-title">Katılımcıların açıklanması</h3><p>YNG Women Tech’in ilk döneminde yer alacak girişimler duyurulur; programa kabul edilip edilmediğini öğrenirsin.</p></div></li><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">3</span><div class="tv-b"><span class="tv-date">Şubat 2027</span><span class="tv-line"></span><h3 class="tv-title">Program başlangıcı</h3><p>Diğer kurucularla bir araya gelir, girişiminin mevcut durumunu değerlendirir ve gelişim önceliklerini belirlersin.</p></div></li><li class="tv-i" style="--c:#009242;--t:#D8EFDF;--ct:#007A37"><span class="tv-n" aria-hidden="true">4</span><div class="tv-b"><span class="tv-date">Şubat–Mayıs 2027</span><span class="tv-line"></span><h3 class="tv-title">Gelişim yolculuğu</h3><p>Bilgi ve deneyimini geliştirir, uzmanlardan destek alır, yeni bağlantılar kurar ve girişimini daha görünür kılacak çalışmalarla gelişim yolculuğunu sürdürürsün.</p></div></li><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">5</span><div class="tv-b"><span class="tv-date">Haziran 2027</span><span class="tv-line"></span><h3 class="tv-title">Demo Day</h3><p>Program boyunca kaydettiğin gelişimi ve gelecek hedeflerini yatırımcılar, sektör profesyonelleri ve girişimcilik ekosisteminin paydaşlarıyla paylaşırsın.</p></div></li></ol>
   </div>
 </div>
 <section id="kurumlar" class="pp" aria-labelledby="ppTitle">
@@ -851,7 +926,7 @@ img,svg,video,canvas{max-width:100%}
     <p class="pp-lead">YNG Women Tech, kadın girişimciliğine uzun yıllardır yatırım yapan Garanti BBVA ile girişimcilik kültürünü ve genç yetenekleri güçlendiren GİRVAK’ın deneyimini bir araya getiriyor.</p>
   </div>
   <div class="pl">
-    <ul class="pl-s pl-sl" aria-label="Garanti BBVA rakamlarla"><li><b>~<span class="cnt" data-to="60">60</span></b><span><span class="t-l">Garanti BBVA Partners ile desteklenen teknoloji girişimi</span><span class="t-s">Partners ile desteklenen girişim</span></span></li><li><b><span class="cnt" data-to="20">20</span> <em>yıl</em></b><span><span class="t-l">kadın girişimciliği deneyimi ve Türkiye’nin Kadın Girişimcisi Yarışması’nın birikimi</span><span class="t-s">kadın girişimciliği</span></span></li><li><b><span class="cnt" data-to="6000" data-sep="1">6.000</span></b><span><span class="t-l">Kadın Girişimci Akademisi mezunu</span><span class="t-s">Kadın Girişimci Akademisi mezunu</span></span></li></ul>
+    <ul class="pl-s pl-sl" aria-label="Garanti BBVA rakamlarla"><li><b><span class="cnt" data-to="65">65</span></b><span><span class="t-l">Garanti BBVA Partners ile desteklenen teknoloji girişimcisi</span><span class="t-s">Partners ile desteklenen girişim</span></span></li><li><b><span class="cnt" data-to="20">20</span> <em>yıl</em></b><span><span class="t-l">Bütünsel Kadın Girişimci Programı ile kadın girişimciliğine destek</span><span class="t-s">kadın girişimciliği</span></span></li><li><b><span class="cnt" data-to="6000" data-sep="1">6.000</span></b><span><span class="t-l">Kadın Girişimci Akademisi mezunu</span><span class="t-s">Kadın Girişimci Akademisi mezunu</span></span></li></ul>
     <div class="pl-mid">
       <div class="pl-a"><img src="/assets/garanti-bbva-logo.png" alt="Garanti BBVA" width="366" height="73"></div>
       <div class="pl-x" aria-hidden="true"><i></i></div>
@@ -1439,7 +1514,7 @@ function startStickerPile(canvas, root) {
 var data = [
 ['İş modelini güçlendir', 'İhtiyaçlarına göre şekillenen interaktif bootcamp ve uygulamalı çalışmalarla girişiminin mevcut durumunu değerlendir. Müşteri ihtiyaçlarından iş modeline kadar farklı alanlarda gelişim fırsatlarını keşfet.'],
 ['Büyüme yolunu netleştir', 'Uzman oturumları ve uygulamalı çalışmalarla girişiminin önündeki kritik sorulara odaklan. Hedef pazarını, pazara açılma yaklaşımını ve sonraki adımlarını daha net planla.'],
-['Markanı ve iletişimini geliştir', 'Garanti BBVA uzmanlarıyla iletişim, marka ve pazarlama alanlarında bilgi ve deneyim kazan. Girişiminin değer önerisini daha etkili anlatmak ve hedef kitlene ulaşmak için yeni yaklaşımlar keşfet.'],
+['Markanı ve iletişimini geliştir', 'Uzmanlarla iletişim, marka ve pazarlama alanlarında bilgi ve deneyim kazan. Girişiminin değer önerisini daha etkili anlatmak ve hedef kitlene ulaşmak için yeni yaklaşımlar keşfet.'],
 ['Deneyimden öğren', 'GİRVAK’ın mentor ağıyla bir araya gelerek girişimine özel ihtiyaçlar üzerine çalış. Mentorluk görüşmeleri, ilham konuşmaları ve trend sohbetleriyle farklı deneyimlerden yararlan, yeni bakış açıları kazan.'],
 ['Görünürlüğünü artır', 'Girişiminin hikayesini ve geliştirdiğin teknolojinin yarattığı değeri daha geniş kitlelere ulaştır. İletişim ve PR çalışmalarıyla görünürlüğünü artırma fırsatı yakala.'],
 ['Doğru insanlarla buluş', 'Deneyimli girişimciler, mentorlar, iş dünyasının temsilcileri ve girişimcilik ekosisteminin aktörleriyle bağlantı kur. Yeni iş birlikleri ve fırsatlar için ilişkiler geliştir.'],
@@ -1447,13 +1522,13 @@ var data = [
 ['Girişimini sahneye taşı', 'Demo Day’de girişimini ve gelişim yolculuğunu ekosistemle paylaş. Hikayeni anlat, görünürlüğünü artır ve yeni bağlantılar için alan yarat.']
 ];
 var qa = [
-['YNG Women Tech ne kadar sürüyor?', 'Program 6 ay sürecek. Faaliyetlere ilişkin detaylı takvim, katılımcılarla paylaşılacak.'],
-['Kimler başvurabilir?', '18–35 yaş aralığında, şirketini kurmuş ve MVP aşamasını tamamlamış teknoloji odaklı girişimlerin kadın kurucuları veya kurucu ortakları başvurabilir. Ayrıntılı katılım koşullarını “Kimler Başvurabilir?” bölümünde bulabilirsin.'],
+['YNG Women Tech ne kadar sürüyor?', 'Program 6 ay sürecek. Faaliyetlere ilişkin detaylı takvim seninle paylaşılacak.'],
+['Kimler başvurabilir?', '18–35 yaş aralığında, şirketini kurmuş ve MVP aşamasını tamamlamış teknoloji odaklı girişimlerin kadın kurucuları veya kadın kurucu ortakları başvurabilir. Ayrıntılı katılım koşullarını “Kimler Başvurabilir?” bölümünde bulabilirsin.'],
 ['İstanbul dışında yaşıyorum. Başvurabilir miyim?', 'Program hibrit olarak tasarlanıyor. Yüz yüze oturumların yeri, sıklığı ve varsa ulaşım veya konaklama desteği başvuru öncesinde açıklanacak.'],
 ['Garanti BBVA müşterisi olmam gerekiyor mu?', 'Başvuru için bankacılık müşteriliği şartı olup olmadığı program ekibi tarafından kesinleştirilerek duyurulacak.'],
 ['Programa katılım ücretli mi?', 'Hayır, programa katılım tamamen ücretsiz.'],
 ['Program bana yatırım garantisi sunuyor mu?', 'YNG Women Tech’in amacı girişimini büyümeye ve yeni fırsatlara hazırlamaktır. Programa katılım, yatırım veya ticari iş birliği garantisi anlamına gelmez.'],
-['Program boyunca kimlerle tanışabilirim?', 'Program kapsamında mentorlar, uzmanlar, diğer kadın kurucular ve girişimcilik ekosisteminin farklı aktörleriyle buluşma fırsatları sunulması hedefleniyor. Katılımcılar ve buluşmaların kapsamı program takvimine göre netleşecek.'],
+['Program boyunca kimlerle tanışabilirim?', 'Program kapsamında mentorlar, uzmanlar, diğer kadın kurucular ve girişimcilik ekosisteminin farklı aktörleriyle buluşma fırsatları sunulması hedefleniyor. Buluşmaların kapsamı program takvimine göre netleşecek.'],
 ['Başka sorularım varsa kiminle iletişime geçebilirim?', 'Programla ilgili soruların için info@girisimcilikvakfi.org üzerinden bize ulaşabilirsin.']
 ];
   var state = { open: 0, faq: 0 };
