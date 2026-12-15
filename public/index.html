@@ -355,7 +355,7 @@ svg.pg-hy{height:clamp(60px,11.5vh,96px)}
 @media(prefers-reduced-motion:reduce){.pg *,.pg-card{transition:none!important;animation:none!important}.pg.js .pg-card{opacity:1;transform:none}.pg.js .pg-line{stroke-dashoffset:0}}
 /* fırsatlar: bölünmüş panel */
 .fs{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);background:transparent;margin:0 calc(var(--gx)*-1);overflow:hidden;flex:1;min-height:0}
-#firsatlar{height:100svh;min-height:600px;box-sizing:border-box;overflow:hidden}
+#firsatlar{min-height:max(100svh,600px);box-sizing:border-box}
 #firsatlar h2{font-size:calc(clamp(28px,min(3.4vw,5.4vh),46px) * var(--k))}
 .fs-l{padding:clamp(14px,2.4vh,32px) clamp(28px,4.4vw,72px) clamp(14px,2.4vh,32px) var(--gx);display:flex;flex-direction:column;justify-content:center}
 .fs-it{border-bottom:1px solid rgba(0,68,129,.12)}
