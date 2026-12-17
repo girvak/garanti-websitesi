@@ -59,13 +59,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover::after,.btn:focus-visible::after{background:var(--star-h);animation:glspin .7s var(--ease) forwards}
 .btn:active{transform:scale(.98)}
 /* koyu zeminde: birincil beyaz → hover yeşil; ikincil çizgili → hover beyaz */
+/* topbar başvuru: koyu zeminde beyaz, açık zeminde lacivert; barın boyuna göre kompakt */
+.btn-nav{--bg:var(--cta-bg);--fg:var(--cta-fg);--bd:var(--cta-bd);--star:var(--glint);--fill:#009242;--fg-h:#FFFFFF;--bd-h:#009242;--star-h:#FFFFFF;padding:10px 20px;min-height:0;font-size:calc(12px * var(--k));gap:8px}
+.btn-nav::after{width:13px;height:13px}
 .btn-light{--bg:#FFFFFF;--fg:#004481;--bd:#FFFFFF;--star:#009242;--fill:#009242;--fg-h:#FFFFFF;--star-h:#FFFFFF}
 .btn-ghost{--bg:transparent;--fg:#FFFFFF;--bd:rgba(255,255,255,.45);--star:#009242;--fill:#FFFFFF;--fg-h:#004481;--bd-h:#FFFFFF;--star-h:#009242}
 /* açık zeminde: birincil mavi → hover yeşil; ikincil çizgili → hover mavi */
 .btn-blue{--bg:#004481;--fg:#FFFFFF;--bd:#004481;--star:#009242;--fill:#009242;--fg-h:#FFFFFF;--star-h:#FFFFFF}
 .btn-outline{--bg:transparent;--fg:#004481;--bd:#004481;--star:#009242;--fill:#004481;--fg-h:#FFFFFF;--star-h:#009242}
 /* üst çubuk: tema renkleri (koyuda beyaz, açıkta mavi), hover her ikisinde yeşil */
-.btn-nav{--bg:var(--cta-bg);--fg:var(--cta-fg);--bd:var(--cta-bd);--star:var(--glint);--fill:#009242;--fg-h:#FFFFFF;--star-h:#FFFFFF}
 @keyframes glspin{from{transform:scale(.8)}to{transform:rotate(90deg) scale(1.3)}}
 /* hover: soldan yeşil dolum ve yıldızın beyaza dönmesi (yukarıdaki kurallar) */
 .btn-ghost{--fill:#009242;--fg-h:#FFFFFF;--bd-h:#009242;--star-h:#FFFFFF}
@@ -78,26 +80,36 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero-more svg{flex:none;width:18px;height:18px;color:#009242}
 a:focus-visible,button:focus-visible{outline:3px solid #85C8FF;outline-offset:3px;border-radius:999px}
 /* üst çubuk */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;box-sizing:border-box;padding:0 var(--gx);font-family:'Benton Sans BBVA','Libre Franklin',sans-serif;background:transparent;border-bottom:1px solid transparent;transition:transform .5s var(--ease),background-color .3s,border-color .3s;pointer-events:none;
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;box-sizing:border-box;padding:0 var(--gx) 0 0;font-family:'Benton Sans BBVA','Libre Franklin',sans-serif;background:transparent;border-bottom:1px solid transparent;transition:transform .5s var(--ease),background-color .6s var(--ease),border-color .6s var(--ease),box-shadow .6s var(--ease);
  --fg:#EAF3FB;--solid:#01101F;--line:rgba(255,255,255,.14);--ul:#009242;--panel:#01101F;--cta-bg:#FFFFFF;--cta-fg:#004481;--cta-bd:#FFFFFF;--cta-hbg:#009242;--cta-hfg:#004481;--star:#009242;--glint:#009242}
 .nav[data-theme=light]{--fg:#004481;--solid:#FFFFFF;--line:#C9D6E3;--ul:#009242;--panel:#FFFFFF;--cta-bg:#004481;--cta-fg:#FFFFFF;--cta-bd:#004481;--cta-hbg:#002F5C;--cta-hfg:#FFFFFF;--star:#009242;--glint:#009242}
-.nav.is-compact{background:var(--solid);border-bottom-color:var(--line);pointer-events:auto}
+/* uzay üstünde menü zemini yok; kaydırınca yalnız yukarıdan hafif bir karanlık iner (yazılar okunur kalsın) */
+.nav.is-compact{background:linear-gradient(180deg,rgba(1,16,31,.78) 0%,rgba(1,16,31,.45) 70%,rgba(1,16,31,0) 100%)}
+.menu-open.nav{background:var(--solid)}
+.nav[data-theme=light]{background:#FFFFFF;border-bottom-color:#E3EAF1}
+.nav[data-theme=light].is-compact{box-shadow:0 6px 24px -18px rgba(0,68,129,.45)}
 .nav.is-hidden{transform:translateY(-100%)}
-.nav-logo,.nav-links,.nav-actions{pointer-events:auto}
-.nav-pill{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px;color:var(--fg);transition:height .3s var(--ease)}
-.nav.is-compact .nav-pill{height:68px}
-.nav-logo{display:flex;align-items:center;height:44px}
-.nav-logo img{display:block;height:30px;width:auto;transition:height .3s var(--ease)}
-.nav.is-compact .nav-logo img{height:26px}
-.nav-logo .logo-std{display:none}.nav[data-theme=light] .nav-logo .logo-std{display:block}.nav[data-theme=light] .nav-logo .logo-neg{display:none}
-.nav-links{display:flex;gap:36px;font-size:calc(16px * var(--k));font-weight:500}
-.nav-links a{position:relative;color:var(--fg);padding:8px 0}
+.nav-pill{display:flex;align-items:center;gap:28px;height:56px;color:var(--fg);--logo-h:20px}
+/* logolar: üçü aynı yükseklikte; YNG | Garanti BBVA GİRVAK */
+.nav-brand{display:flex;align-items:center;gap:16px;min-width:0;flex:none;align-self:stretch;margin-bottom:-1px;padding:0 4px 0 clamp(16px,1.8vw,28px);background:#FFFFFF;position:relative}
+/* logolar: barın beyaz bölümü; geniş, yumuşak bir eğriyle koyu bölüme akar */
+.nav-brand::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:clamp(64px,8vw,112px);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H100C58 0 50 100 0 100Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;transition:opacity .6s var(--ease)}
+.nav[data-theme=light] .nav-brand::after{opacity:0}
+.nav-logo{display:flex;align-items:center;height:40px;flex:none}
+.nav-brand img{display:block;height:var(--logo-h);width:auto;flex:none;transition:height .3s var(--ease)}
+.nav-sep{width:1px;height:calc(var(--logo-h) + 6px);background:#D5E0EA;flex:none;transition:height .3s var(--ease)}
+.nav-partners{display:flex;align-items:center;gap:16px;flex:none}
+/* göze eşitleme: Garanti görselinde üst-alt boşluk fazla, Girişimcilik Vakfı işareti yüksek */
+.nav-brand .lg-g{height:calc(var(--logo-h) * 1.28)}.nav-brand .lg-v{height:calc(var(--logo-h) * 1.06)}
+.nav-links{display:flex;gap:26px;margin-left:auto;margin-right:8px;font-size:calc(14px * var(--k));font-weight:500;letter-spacing:.01em}
+.nav-links a{position:relative;color:var(--fg);padding:8px 0;transition:color .6s var(--ease)}
 .nav-links a:hover{color:var(--fg)}
 .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ul);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav-links a:hover::after,.nav-links a.is-active::after{transform:scaleX(1)}
 .nav-actions{display:flex;align-items:center;gap:12px}
+.nav-apply{display:none}
 @keyframes tw{0%,100%{transform:scale(.5) rotate(0)}50%{transform:scale(1.2) rotate(25deg)}}
-.nav-burger{display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--fg);background:transparent;color:var(--fg);align-items:center;justify-content:center;padding:0}
+.nav-burger{display:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--fg);background:transparent;color:var(--fg);align-items:center;justify-content:center;padding:0}
 .nav-burger .ico-close{display:none}.menu-open .nav-burger .ico-open{display:none}.menu-open .nav-burger .ico-close{display:block}
 .acc-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .22s var(--ease)}
 .acc-p.is-open{grid-template-rows:1fr}
@@ -539,7 +551,9 @@ svg.pg-hy{height:clamp(60px,11.5vh,96px)}
 @media(max-width:1100px){.kc ul{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.kc-r{min-height:200px}.kc-r:last-child{grid-column:1/-1}}
 @media(max-width:600px){.kc ul{grid-template-columns:1fr}}
 @media(max-width:1100px){.kcs{height:auto;min-height:0;padding-top:clamp(56px,8vh,90px);padding-bottom:clamp(56px,8vh,90px)}}
-@media(max-width:480px){.nav-pill{gap:10px}.nav-actions{gap:8px}.nav-actions .btn-nav{padding-left:14px!important;padding-right:14px!important;font-size:calc(13px * var(--k))!important}}
+@media(max-width:480px){.nav .nav-pill,.nav.is-compact .nav-pill{--logo-h:15px;gap:10px}.nav .nav-brand,.nav .nav-partners{gap:10px}.nav .nav-brand{padding-right:0}.nav-brand::after{width:40px}.nav-burger{width:40px;height:40px;min-width:40px;min-height:40px}}
+@media(max-width:480px){.nav-pill{gap:10px}}
+@media(max-width:820px){.nav-actions .btn-nav{display:none}.nav .nav-links .nav-apply{display:block;color:var(--ul);font-weight:600}}
 /* hero */
 .hero-text{}
 #heroTailText{max-width:920px;margin:0;padding:12px var(--gx) 36px;font-size:calc(clamp(18px,1.9vw,26px) * var(--k));line-height:1.45;font-weight:500;letter-spacing:-0.01em;text-wrap:balance;color:#F2F7FB}
@@ -582,15 +596,18 @@ svg.pg-hy{height:clamp(60px,11.5vh,96px)}
 [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
 [style*="grid-column"]{grid-column:auto!important}
 h1{font-size:clamp(30px,8.4vw,42px)!important}
-.nav-pill{height:68px}
-.nav-logo img{height:26px}
+.nav-pill{height:56px}
+.nav-pill,.nav.is-compact .nav-pill{--logo-h:18px}
+.nav-brand,.nav-partners{gap:14px}
+}
+@media(max-width:1180px){
+.nav-actions{margin-left:auto}
 .nav-burger{display:flex}
-.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:4px var(--gx) 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:4px var(--gx) 16px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:0 16px 32px -24px rgba(0,68,129,.4)}
 .menu-open .nav-links{display:flex}
 .nav-links a{padding:16px 0;font-size:calc(18px * var(--k));border-top:1px solid var(--line)}
 .nav-links a::after{display:none}
 .nav-links a.is-active{color:var(--ul)}
-.menu-open.nav{background:var(--solid)}
 }
 html{scroll-behavior:smooth}
 /* MOBİL: ortak kurallar (yazı taşmaması, dokunma alanı, kenar boşluğu) */
@@ -624,7 +641,6 @@ img,svg,video,canvas{max-width:100%}
 .ft-top{grid-template-columns:1fr!important;row-gap:28px}
 }
 /* MOBİL: menü/başvuru butonu yok; fırsatlar yatay kaydırmalı; kriter kartları kompakt */
-@media(max-width:820px){.nav-actions{display:none}}
 @media(max-width:900px){
 .fs-r{display:none}
 .fs{overflow:visible}
@@ -825,16 +841,21 @@ img,svg,video,canvas{max-width:100%}
 <div style="width: 100%; min-height: 100vh; display: flex; flex-direction: column">
 <header id="nav" class="nav" data-theme="dark">
   <div class="nav-pill">
-    <a class="nav-logo" href="#ust" aria-label="YNG Women Tech, başa dön"><img class="logo-neg" src="/assets/yng-primary-logo-dark-bg.svg" alt="YNG" width="109" height="32"><img class="logo-std" src="/assets/yng-primary-logo.svg" alt="YNG" width="109" height="32"></a>
+    <div class="nav-brand">
+      <a class="nav-logo" href="#ust" aria-label="YNG Women Tech, başa dön"><img src="/assets/yng-primary-logo.svg" alt="YNG" width="95" height="28"></a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="nav-partners"><img class="lg-g" src="/assets/garanti-bbva-logo.png" alt="Garanti BBVA" width="180" height="36"><img class="lg-v" src="/assets/girvak-logo.png" alt="Girişimcilik Vakfı" width="128" height="27"></div>
+    </div>
     <nav id="navLinks" class="nav-links" aria-label="Ana menü">
       <a href="#program" data-sec="program">Program</a>
       <a href="#firsatlar" data-sec="firsatlar">Fırsatlar</a>
-      <a href="#basvuru" data-sec="basvuru">Kimler Başvurabilir?</a>
+      <a href="#basvuru" data-sec="basvuru">Kriterler</a>
       <a href="#takvim" data-sec="takvim">Takvim</a>
       <a href="#sss" data-sec="sss">SSS</a>
+      <a class="nav-apply" href="https://airtable.com/appyDwiSHF2aZnHRI/pagqrdfNhljScdIXz/form" target="_blank" rel="noopener">Başvur</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-nav" href="https://airtable.com/appyDwiSHF2aZnHRI/pagqrdfNhljScdIXz/form" target="_blank" rel="noopener">Başvurunu Yap</a>
+      <a class="btn btn-nav" href="https://airtable.com/appyDwiSHF2aZnHRI/pagqrdfNhljScdIXz/form" target="_blank" rel="noopener">Başvur</a>
       <button class="nav-burger" type="button" aria-label="Menüyü aç veya kapat" aria-expanded="false" aria-controls="navLinks">
         <svg class="ico-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         <svg class="ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -983,7 +1004,7 @@ img,svg,video,canvas{max-width:100%}
 // Halftone Nebula: React bileşeninin birebir portu (düz JS). Yalnız palet kırmızıdan Garanti yeşiline çevrildi.
 const NEBULA = { pixel: 6, dotMin: 0.12, dotMax: 0.56, levels: 7, scale: 1.7, warp: 1.5, drift: 0.035, density: 0.46, threshold: 0.64, softness: 0.4,
   band: 0.4, bandAngle: 1.05, bandOffset: 0.42, bandWidth: 0.34, haze: 0.8, stars: 1, twinkle: 1.4, starDrift: 1.2, sparkles: 14, seed: 11, spikeWidth: 1,
-  planet: true, planetX: 0.74, planetY: 0.2, planetRadius: 0.075, parallax: 1, lens: 0.55, lensRadius: 170, lensPush: 0.3, rippleSpeed: 420,
+  planet: true, planetX: 0.74, planetY: 0.2, planetRadius: 0.075, parallax: 1, lens: 0.32, lensRadius: 95, lensPush: 0.16, rippleSpeed: 420,
   speed: 1, vignette: 0.5, grain: 0.035,
   // kırmızı → yeşil: void / haze (lacivert) / dusk (mor-lacivert) / wine (koyu yeşil) / crimson (Garanti yeşili) / hot (lime) / star
   voidColor: '#030806', hazeColor: '#0B1A33', duskColor: '#1B1A4A', wineColor: '#009242', crimsonColor: '#009242', hotColor: '#009242', starColor: '#EAF3FB' };
@@ -1012,7 +1033,8 @@ uniform vec4 uSparkB[${NEB_SPARKS}];
 uniform vec4 uRipple[${NEB_RIPPLES}];
 uniform vec4 uPlanet;
 ${NEB_UNIFORMS.map(([k, t]) => 'uniform ' + (t === 'c' ? 'vec3' : 'float') + ' ' + nebU(k) + ';').join('\n')}
-out vec4 frag;
+uniform sampler2D uF0;
+uniform sampler2D uF1;
 
 float hash12(vec2 p){
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -1091,6 +1113,30 @@ vec3 field(vec2 pos, vec2 resCss){
   float tone = fbm(p * 0.45 + vec2(11.0, -3.0) + t * 0.2);
   return vec3(clamp(d, 0.0, 1.0), hz, tone);
 }
+// 1. geçiş: gaz alanı hücre başına bir kez hesaplanır (6x6 pikselin hepsi aynı değeri alır; 36 kat daha az iş)
+#ifdef FIELD_PASS
+layout(location = 0) out vec4 o0;
+layout(location = 1) out vec4 o1;
+void main(){
+  vec2 resCss = uRes / uDpr;
+  float px = max(uPixel, 1.0);
+  vec2 cellC = (floor(gl_FragCoord.xy) + 0.5) * px;
+  vec3 g = field(cellC, resCss);
+  float ms = min(resCss.x, resCss.y);
+  vec2 u2 = (cellC - 0.5 * resCss) / ms;
+  float tt = uTime * uDrift;
+  float leftness = 1.0 - smoothstep(0.25, 0.6, cellC.x / resCss.x);
+  float dn = fbm(u2 * 1.1 + vec2(3.1, 7.7) + vec2(tt * 0.5, -tt * 0.3));
+  float dm = smoothstep(0.52, 0.86, dn);
+  dm = max(dm, leftness * (0.1 + 0.3 * vnoise(u2 * 3.0 + 9.0)));
+  float hA = vnoise(u2 * 1.2 + vec2(20.0, 5.0) - tt * 0.2);
+  float hB = vnoise(u2 * 1.6 + vec2(-8.0, 13.0) + tt * 0.15);
+  o0 = vec4(clamp(g, 0.0, 1.0), 1.0);
+  o1 = vec4(clamp(dm, 0.0, 1.0), hA, hB, 1.0);
+}
+#else
+// 2. geçiş: noktalar, yıldızlar ve pırıltılar tam çözünürlükte; gaz değerleri hücre dokusundan okunur
+out vec4 frag;
 void main(){
   vec2 resCss = uRes / uDpr;
   vec2 css = gl_FragCoord.xy / uDpr;
@@ -1100,7 +1146,9 @@ void main(){
   vec2 f = fract(css / px) - 0.5;
   float L = max(uLevels, 2.0);
   float dith = bayer4(cell);
-  vec3 g = field(cellC, resCss);
+  ivec2 ci = clamp(ivec2(cell), ivec2(0), textureSize(uF0, 0) - 1);
+  vec3 g = texelFetch(uF0, ci, 0).xyz;
+  vec3 f1 = texelFetch(uF1, ci, 0).xyz;
   vec3 hazeCol = mix(uHazeColor, uDuskColor, smoothstep(0.38, 0.62, g.z));
   float dq = clamp(floor(g.x * L + dith) / L, 0.0, 1.0);
   float hq = floor(g.y * 3.0 + dith) / 3.0;
@@ -1112,15 +1160,7 @@ void main(){
   vec3 col = mix(bg, dotCol, dotMask);
   // loş ışıklar: boş alanlarda (özellikle solda) sönük mavi / yeşil / mor halftone lekeler; renkler yumuşak harmanlanır
   {
-    float ms = min(resCss.x, resCss.y);
-    vec2 u2 = (cellC - 0.5 * resCss) / ms;
-    float tt = uTime * uDrift;
-    float leftness = 1.0 - smoothstep(0.25, 0.6, cellC.x / resCss.x);
-    float dn = fbm(u2 * 1.1 + vec2(3.1, 7.7) + vec2(tt * 0.5, -tt * 0.3));
-    float dm = smoothstep(0.52, 0.86, dn);
-    dm = max(dm, leftness * (0.1 + 0.3 * vnoise(u2 * 3.0 + 9.0)));
-    float hA = vnoise(u2 * 1.2 + vec2(20.0, 5.0) - tt * 0.2);
-    float hB = vnoise(u2 * 1.6 + vec2(-8.0, 13.0) + tt * 0.15);
+    float dm = f1.x, hA = f1.y, hB = f1.z;
     vec3 cB = vec3(0.16, 0.42, 0.86), cP = vec3(0.34, 0.36, 0.82), cG = vec3(0.12, 0.66, 0.36);
     vec3 dimC = mix(cB, cP, smoothstep(0.25, 0.8, hA));
     dimC = mix(dimC, cG, smoothstep(0.35, 0.8, hB) * 0.85);
@@ -1189,6 +1229,8 @@ void main(){
     float hp = px * 0.5;
     vec2 c = (floor((s.xy + sh) / hp) + 0.5) * hp; // yıldız merkezi piksel ızgarasına oturur: çekirdek ve ışınlar aynı eksende
     vec2 d = css - c;
+    float maxR = max(reach, core * 10.0) + px; // bu yarıçapın dışında ışın/parıltı katkısı yok: pikseli atla
+    if (abs(d.x) > maxR && abs(d.y) > maxR) continue;
     float th = max(uSpikeWidth * 0.5 + 0.25, 0.5);
     float hx = step(abs(d.y), th) * pow(max(1.0 - abs(d.x) / max(reach, 1.0), 0.0), 1.1);
     float vy = step(abs(d.x), th) * pow(max(1.0 - abs(d.y) / max(reach, 1.0), 0.0), 1.1);
@@ -1214,7 +1256,8 @@ void main(){
   col *= 1.0 - uVignette * smoothstep(0.35, 0.95, length(vu * vec2(uRes.x / uRes.y, 1.0) * 1.1));
   col += (hash12(floor(css) + fract(uTime) * 91.0) - 0.5) * uGrain;
   frag = vec4(max(col, vec3(0.0)), 1.0);
-}`;
+}
+#endif`;
 function nebRand(seed) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -1259,31 +1302,55 @@ function startNebula(canvas, root) {
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.error('halftone-nebula:', gl.getShaderInfoLog(sh)); gl.deleteShader(sh); return null; }
     return sh;
   };
-  const vs = compile(gl.VERTEX_SHADER, NEB_VERT), fs = compile(gl.FRAGMENT_SHADER, NEB_FRAG);
-  const program = vs && fs ? gl.createProgram() : null;
-  if (!program) return hide();
-  gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
-  gl.deleteShader(vs); gl.deleteShader(fs);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.error('halftone-nebula:', gl.getProgramInfoLog(program)); return hide(); }
-  const loc = (n) => gl.getUniformLocation(program, n);
-  const tuned = NEB_UNIFORMS.map(([k, t]) => [loc(nebU(k)), k, t]);
-  const U = { res: loc('uRes'), dpr: loc('uDpr'), time: loc('uTime'), pointer: loc('uPointer'), pointerOn: loc('uPointerOn'), look: loc('uLook'),
-    sparkCount: loc('uSparkCount'), spark: loc('uSpark'), sparkB: loc('uSparkB'), ripple: loc('uRipple'), planet: loc('uPlanet') };
+  // iki geçiş: (1) gaz alanı hücre başına bir kez küçük dokuya, (2) noktalar/yıldızlar tam çözünürlükte o dokudan
+  const build = (defs) => {
+    const vs = compile(gl.VERTEX_SHADER, NEB_VERT), fs = compile(gl.FRAGMENT_SHADER, NEB_FRAG.replace('precision highp float;', defs + 'precision highp float;'));
+    if (!vs || !fs) return null;
+    const pr = gl.createProgram();
+    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    gl.deleteShader(vs); gl.deleteShader(fs);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error('halftone-nebula:', gl.getProgramInfoLog(pr)); gl.deleteProgram(pr); return null; }
+    const loc = (n) => gl.getUniformLocation(pr, n);
+    return { pr, tuned: NEB_UNIFORMS.map(([k, t]) => [loc(nebU(k)), k, t]),
+      U: { res: loc('uRes'), dpr: loc('uDpr'), time: loc('uTime'), pointer: loc('uPointer'), pointerOn: loc('uPointerOn'), look: loc('uLook'),
+        sparkCount: loc('uSparkCount'), spark: loc('uSpark'), sparkB: loc('uSparkB'), ripple: loc('uRipple'), planet: loc('uPlanet'), f0: loc('uF0'), f1: loc('uF1') } };
+  };
+  const FP = build('#define FIELD_PASS 1\n'), DP = build('');
+  if (!FP || !DP) return hide();
+  const program = DP.pr;
+  const mkTex = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+  const tex0 = mkTex(), tex1 = mkTex(), fbo = gl.createFramebuffer();
+  let fw = 0, fh = 0;
+  const sizeField = () => {
+    const px = Math.max(P.pixel, 1), w = Math.ceil(cssW / px) + 1, h = Math.ceil(cssH / px) + 1;
+    if (w === fw && h === fh) return;
+    fw = w; fh = h;
+    for (const t of [tex0, tex1]) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex0, 0);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, tex1, 0);
+    gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
   const vao = gl.createVertexArray();
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   let reduced = mq.matches;
   let cssW = 1, cssH = 1;
   const resize = () => {
-    const area = Math.max(canvas.clientWidth * canvas.clientHeight, 1), budget = Math.min(1, Math.sqrt(1.6e6 / area));
-    const dpr = Math.min(window.devicePixelRatio || 1, 1) * quality * budget; // shader piksel başına ağır: retina'da 1x, yavaşsa daha da düşer
+    const area = Math.max(canvas.clientWidth * canvas.clientHeight, 1);
+    const floorDpr = Math.min(1, Math.sqrt(1.6e6 / area)); // eski varsayılan: bundan aşağı inilmez (noktalar kareye dönmesin)
+    const dpr = Math.max(floorDpr, Math.min((window.devicePixelRatio || 1) * quality, 2, Math.sqrt(6e6 / area)));
     cssW = Math.max(canvas.clientWidth, 1); cssH = Math.max(canvas.clientHeight, 1);
     const w = Math.floor(cssW * dpr), h = Math.floor(cssH * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    sizeField();
     if (reduced) paint();
   };
   let sparks = nebSparkles(P.seed, P.sparkles);
   const flare = new Float32Array(NEB_SPARKS), sparkA = new Float32Array(NEB_SPARKS * 4), sparkB = new Float32Array(NEB_SPARKS * 4), ripples = new Float32Array(NEB_RIPPLES * 4);
-  let rippleNext = 0, quality = (window.innerWidth <= 820 ? 0.65 : 1), lastT = 0, slow = 0;
+  let rippleNext = 0, quality = 1, lastT = 0, slow = 0;
   const FROZEN = 14, t0 = performance.now();
   const clock = () => (reduced ? FROZEN : ((performance.now() - t0) / 1000) * P.speed);
   let lastClock = 0, targetX = 0.5, targetY = 0.5, lampX = 0.5, lampY = 0.5, lookX = 0, lookY = 0, lampOn = 0, inside = false, lastTouched = -1e9;
@@ -1298,7 +1365,7 @@ function startNebula(canvas, root) {
     const idle = !inside || performance.now() / 1000 - lastTouched > 6;
     const [gx, gy] = nebDrift(t * 0.6);
     const wantX = idle ? gx : targetX, wantY = idle ? gy : targetY;
-    const k = reduced ? 1 : 1 - Math.exp(-dt * (idle ? 1.5 : 7));
+    const k = reduced ? 1 : 1 - Math.exp(-dt * (idle ? 1.2 : 4.5)); // imleci yumuşak, gecikmesiz-ama-sarsıntısız izler
     lampX += (wantX - lampX) * k; lampY += (wantY - lampY) * k;
     lookX += ((wantX - 0.5) * 2 - lookX) * k; lookY += ((wantY - 0.5) * 2 - lookY) * k;
     const onTarget = !reduced ? (idle ? 0.55 : 1) : 0;
@@ -1314,19 +1381,27 @@ function startNebula(canvas, root) {
       sparkA.set([s.x * cssW, s.y * cssH, reach, s.born], i * 4);
       sparkB.set([s.tint, s.phase, flare[i], Math.max(s.core * minSide, 1.5)], i * 4);
     }
-    gl.useProgram(program); gl.bindVertexArray(vao); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
-    for (const [l, key, kind] of tuned) { const v = p[key]; if (kind === 'c') gl.uniform3fv(l, nebHex(v)); else gl.uniform1f(l, v); }
-    gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform1f(U.dpr, canvas.width / cssW); gl.uniform1f(U.time, t);
-    gl.uniform2f(U.pointer, lampX * cssW, lampY * cssH); gl.uniform1f(U.pointerOn, lampOn); gl.uniform2f(U.look, lookX, lookY);
-    gl.uniform1i(U.sparkCount, n); gl.uniform4fv(U.spark, sparkA); gl.uniform4fv(U.sparkB, sparkB); gl.uniform4fv(U.ripple, ripples);
-    gl.uniform4f(U.planet, p.planetX * cssW, p.planetY * cssH, p.planetRadius * minSide, p.planet ? 1 : 0);
+    const setU = ({ pr, tuned, U }) => {
+      gl.useProgram(pr);
+      for (const [l, key, kind] of tuned) { const v = p[key]; if (kind === 'c') gl.uniform3fv(l, nebHex(v)); else gl.uniform1f(l, v); }
+      gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform1f(U.dpr, canvas.width / cssW); gl.uniform1f(U.time, t);
+      gl.uniform2f(U.pointer, lampX * cssW, lampY * cssH); gl.uniform1f(U.pointerOn, lampOn); gl.uniform2f(U.look, lookX, lookY);
+      gl.uniform1i(U.sparkCount, n); gl.uniform4fv(U.spark, sparkA); gl.uniform4fv(U.sparkB, sparkB); gl.uniform4fv(U.ripple, ripples);
+      gl.uniform4f(U.planet, p.planetX * cssW, p.planetY * cssH, p.planetRadius * minSide, p.planet ? 1 : 0);
+      gl.uniform1i(U.f0, 0); gl.uniform1i(U.f1, 1);
+    };
+    gl.bindVertexArray(vao);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, null);
+    setU(FP); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, fh); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    setU(DP); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   let raf = 0, visible = true;
   const frame = () => {
     raf = 0;
     const now = performance.now();
-    if (lastT) { const dd = now - lastT; if (dd > 26 && dd < 300) slow++; else if (dd < 20) slow = Math.max(0, slow - 1); if (slow > 10 && quality > 0.45) { quality *= 0.85; slow = 0; resize(); } }
+    if (lastT) { const dd = now - lastT; if (dd > 26 && dd < 300) slow++; else if (dd < 20) slow = Math.max(0, slow - 1); if (slow > 10 && quality > 0.5) { quality *= 0.85; slow = 0; resize(); } } // taban: floorDpr (resize içinde)
     lastT = now;
     paint(); if (visible && !document.hidden) raf = requestAnimationFrame(frame); };
   const wake = () => { if (!reduced && !raf && visible && !document.hidden) { lastT = 0; raf = requestAnimationFrame(frame); } };
@@ -1343,7 +1418,7 @@ function startNebula(canvas, root) {
     root.removeEventListener('pointermove', onMove);
     root.removeEventListener('pointerleave', onLeave); root.removeEventListener('pointercancel', onLeave);
     canvas.removeEventListener('webglcontextlost', onLost);
-    gl.deleteVertexArray(vao); gl.deleteProgram(program);
+    gl.deleteVertexArray(vao); gl.deleteProgram(FP.pr); gl.deleteProgram(DP.pr); gl.deleteTexture(tex0); gl.deleteTexture(tex1); gl.deleteFramebuffer(fbo);
   };
 }
 
@@ -1691,8 +1766,8 @@ var qa = [
   nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); });
   function update() {
     queued = false;
-    var y = window.scrollY, h = hero.offsetHeight, probe = 48, dark = false, i;
-    for (i = 0; i < darkEls.length; i++) { var r = darkEls[i].getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) { dark = true; break; } }
+    var y = window.scrollY, h = hero.offsetHeight, probe = 34, dark = false, i;
+    for (i = 0; i < darkEls.length; i++) { var rc = darkEls[i].getBoundingClientRect(); if (rc.top <= probe && rc.bottom > probe) { dark = true; break; } }
     nav.setAttribute('data-theme', dark ? 'dark' : 'light');
     nav.classList.toggle('is-compact', y > 40);
     var dy = y - lastY; lastY = y;
