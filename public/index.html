@@ -90,14 +90,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #85C8FF;outline-offset:3p
 .nav[data-theme=light].is-compact{box-shadow:0 6px 24px -18px rgba(0,68,129,.45)}
 .nav.is-hidden{transform:translateY(-100%)}
 .nav-pill{display:flex;align-items:center;gap:28px;height:56px;color:var(--fg);--logo-h:20px}
-/* logolar: üçü aynı yükseklikte; YNG | Garanti BBVA GİRVAK */
+/* logolar: üçü aynı yükseklikte; YNG Garanti BBVA GİRVAK */
 .nav-brand{display:flex;align-items:center;gap:16px;min-width:0;flex:none;align-self:stretch;margin-bottom:-1px;padding:0 4px 0 clamp(16px,1.8vw,28px);background:#FFFFFF;position:relative}
 /* logolar: barın beyaz bölümü; geniş, yumuşak bir eğriyle koyu bölüme akar */
 .nav-brand::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:clamp(64px,8vw,112px);pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H100C58 0 50 100 0 100Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;transition:opacity .6s var(--ease)}
 .nav[data-theme=light] .nav-brand::after{opacity:0}
 .nav-logo{display:flex;align-items:center;height:40px;flex:none}
 .nav-brand img{display:block;height:var(--logo-h);width:auto;flex:none;transition:height .3s var(--ease)}
-.nav-sep{width:1px;height:calc(var(--logo-h) + 6px);background:#D5E0EA;flex:none;transition:height .3s var(--ease)}
 .nav-partners{display:flex;align-items:center;gap:16px;flex:none}
 /* göze eşitleme: Garanti görselinde üst-alt boşluk fazla, Girişimcilik Vakfı işareti yüksek */
 .nav-brand .lg-g{height:calc(var(--logo-h) * 1.28)}.nav-brand .lg-v{height:calc(var(--logo-h) * 1.06)}
@@ -843,7 +842,6 @@ img,svg,video,canvas{max-width:100%}
   <div class="nav-pill">
     <div class="nav-brand">
       <a class="nav-logo" href="#ust" aria-label="YNG Women Tech, başa dön"><img src="/assets/yng-primary-logo.svg" alt="YNG" width="95" height="28"></a>
-      <span class="nav-sep" aria-hidden="true"></span>
       <div class="nav-partners"><img class="lg-g" src="/assets/garanti-bbva-logo.png" alt="Garanti BBVA" width="180" height="36"><img class="lg-v" src="/assets/girvak-logo.png" alt="Girişimcilik Vakfı" width="128" height="27"></div>
     </div>
     <nav id="navLinks" class="nav-links" aria-label="Ana menü">
@@ -930,7 +928,7 @@ img,svg,video,canvas{max-width:100%}
     <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap">
       <div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
         <div class="eb">TAKVİM</div>
-        <h2 style="font-family: 'Tiempos Headline', 'Source Serif 4', serif; font-weight: 700; font-size: var(--fs-h2); line-height: var(--lh-h); letter-spacing: var(--ls-h); color: #004481"><span class="pg-l">Bir sonraki adımın</span> <span class="pg-l" style="font-style: italic; color: #009242">burada başlayabilir.</span></h2>
+        <h2 style="font-family: 'Tiempos Headline', 'Source Serif 4', serif; font-weight: 700; font-size: var(--fs-h2); line-height: var(--lh-h); letter-spacing: var(--ls-h); color: #004481"><span class="pg-l">Büyüme yolculuğun</span> <span class="pg-l" style="font-style: italic; color: #009242">burada başlıyor.</span></h2>
       </div>
     </div>
     <ol class="tv" id="tl"><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">1</span><div class="tv-b"><span class="tv-date">17 Ocak 2027</span><span class="tv-line"></span><h3 class="tv-title">Başvuru kapanış tarihi</h3><p>Başvuru süreci tamamlanır. Başvurun değerlendirilir ve uygun görülen adaylarla görüşmeler yapılır.</p></div></li><li class="tv-i" style="--c:#009242;--t:#D8EFDF;--ct:#007A37"><span class="tv-n" aria-hidden="true">2</span><div class="tv-b"><span class="tv-date">Şubat 2027</span><span class="tv-line"></span><h3 class="tv-title">Katılımcıların açıklanması</h3><p>YNG Women Tech’in ilk döneminde yer alacak girişimler duyurulur; programa kabul edilip edilmediğini öğrenirsin.</p></div></li><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">3</span><div class="tv-b"><span class="tv-date">Şubat 2027</span><span class="tv-line"></span><h3 class="tv-title">Program başlangıcı</h3><p>Diğer kurucularla bir araya gelir, girişiminin mevcut durumunu değerlendirir ve gelişim önceliklerini belirlersin.</p></div></li><li class="tv-i" style="--c:#009242;--t:#D8EFDF;--ct:#007A37"><span class="tv-n" aria-hidden="true">4</span><div class="tv-b"><span class="tv-date">Şubat–Mayıs 2027</span><span class="tv-line"></span><h3 class="tv-title">Gelişim yolculuğu</h3><p>Bilgi ve deneyimini geliştirir, uzmanlardan destek alır, yeni bağlantılar kurar ve girişimini daha görünür kılacak çalışmalarla gelişim yolculuğunu sürdürürsün.</p></div></li><li class="tv-i" style="--c:#004481;--t:#DCE8F4;--ct:#004481"><span class="tv-n" aria-hidden="true">5</span><div class="tv-b"><span class="tv-date">Haziran 2027</span><span class="tv-line"></span><h3 class="tv-title">Demo Day</h3><p>Program boyunca kaydettiğin gelişimi ve gelecek hedeflerini yatırımcılar, sektör profesyonelleri ve girişimcilik ekosisteminin paydaşlarıyla paylaşırsın.</p></div></li></ol>
